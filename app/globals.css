@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+      Ubuntu, Cantarell, sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-md font-semibold transition-colors hover:bg-primary-dark;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary border-2 border-primary px-6 py-3 rounded-md font-semibold transition-colors hover:bg-primary-light;
+  }
+
+  .btn-text {
+    @apply bg-transparent text-gray-600 px-4 py-3 hover:text-gray-900;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-white rounded-lg shadow-sm p-6;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-success {
+    @apply bg-[#e6f7f3] text-[#009B77];
+  }
+
+  .badge-warning {
+    @apply bg-[#fff8e6] text-[#cc8800];
+  }
+
+  .badge-alert {
+    @apply bg-[#fff3e0] text-[#ff9800];
+  }
+
+  .badge-neutral {
+    @apply bg-gray-100 text-gray-600;
+  }
+
+  /* Input Styles */
+  .input {
+    @apply border-2 border-gray-300 rounded-md px-4 py-3 transition-colors focus:border-primary focus:outline-none;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full bg-primary transition-all duration-300;
+  }
+}
