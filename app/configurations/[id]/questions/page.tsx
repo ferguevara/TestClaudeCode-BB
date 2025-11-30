@@ -8,6 +8,7 @@ import { Navigation } from '@/components/layout/Navigation'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
+import { Icon } from '@/components/ui/Icon'
 import { ConfigSidebar } from '@/components/config/ConfigSidebar'
 import { configurations, brands, questions, feedbacks } from '@/lib/mockData'
 
@@ -83,15 +84,32 @@ export default function QuestionsPage({ params }: { params: { id: string } }) {
       <Header />
       <Navigation />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumbs */}
-        <div className="mb-6 text-sm text-gray-600">
-          <Link href="/projects" className="hover:text-primary">Projects</Link>
-          <span className="mx-2">›</span>
-          <Link href="/projects" className="hover:text-primary">2025 Campaign</Link>
-          <span className="mx-2">›</span>
-          <span className="text-gray-900">{brand.name} - {config.market} - {config.category}</span>
-        </div>
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm">
+          <ol className="flex items-center gap-2 text-gray-600 flex-wrap">
+            <li>
+              <Link href="/projects" className="hover:text-primary transition-colors flex items-center gap-1">
+                <Icon name="home" size="sm" aria-hidden="true" />
+                <span>Projects</span>
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <Icon name="chevronRight" size="sm" className="text-gray-400" />
+            </li>
+            <li>
+              <Link href="/projects" className="hover:text-primary transition-colors">
+                2025 Campaign
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <Icon name="chevronRight" size="sm" className="text-gray-400" />
+            </li>
+            <li className="text-gray-900 font-medium" aria-current="page">
+              {brand.name} - {config.market} - {config.category}
+            </li>
+          </ol>
+        </nav>
 
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Sidebar */}
@@ -108,17 +126,22 @@ export default function QuestionsPage({ params }: { params: { id: string } }) {
 
             {/* Feedback Alert Banner */}
             {hasFeedback && (
-              <div className="bg-[#fff3e0] border-l-4 border-[#ff9800] p-4 mb-6 rounded-r-lg">
-                <div className="flex">
+              <div
+                className="bg-[#fff3e0] border-l-4 border-[#ff9800] p-5 mb-6 rounded-r-lg shadow-sm"
+                role="alert"
+                aria-live="polite"
+              >
+                <div className="flex gap-3">
                   <div className="flex-shrink-0">
-                    <span className="text-2xl">⚠️</span>
+                    <Icon name="warning" size="lg" className="text-[#ff9800]" aria-hidden="true" />
                   </div>
-                  <div className="ml-3">
-                    <h3 className="text-lg font-semibold text-[#ff9800]">
+                  <div>
+                    <h3 className="text-lg font-semibold text-[#e65100] mb-2">
                       Action Required: Address Feedback
                     </h3>
-                    <p className="text-sm text-gray-700 mt-1">
-                      Bord Bia has provided feedback on {questionsWithFeedback.length} question
+                    <p className="text-sm text-gray-700">
+                      Bord Bia has provided feedback on{' '}
+                      <strong>{questionsWithFeedback.length}</strong> question
                       {questionsWithFeedback.length > 1 ? 's' : ''}. Please review and update the
                       questions below before resubmitting.
                     </p>
@@ -140,40 +163,49 @@ export default function QuestionsPage({ params }: { params: { id: string } }) {
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-gray-700">
+                        <span className="font-semibold text-gray-900">
                           Question {index + 1}
                         </span>
                         {question.hasFeedback && (
-                          <Badge variant="alert">Feedback</Badge>
+                          <Badge variant="alert" icon={<Icon name="warning" size="sm" />}>
+                            Feedback
+                          </Badge>
                         )}
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex gap-3">
                         {!isEditing ? (
                           <>
                             <button
                               onClick={() => handleEdit(question)}
-                              className="text-sm text-primary hover:text-primary-dark font-medium"
+                              className="flex items-center gap-1 text-sm text-primary hover:text-primary-dark font-medium transition-colors"
+                              aria-label={`Edit question ${index + 1}`}
                             >
-                              Edit
+                              <Icon name="pencil" size="sm" aria-hidden="true" />
+                              <span>Edit</span>
                             </button>
                             <button
                               onClick={() => handleDelete(question.id)}
-                              className="text-sm text-red-600 hover:text-red-700 font-medium"
+                              className="flex items-center gap-1 text-sm text-red-600 hover:text-red-700 font-medium transition-colors"
+                              aria-label={`Delete question ${index + 1}`}
                             >
-                              Delete
+                              <Icon name="trash" size="sm" aria-hidden="true" />
+                              <span>Delete</span>
                             </button>
                           </>
                         ) : (
                           <>
                             <button
                               onClick={() => handleSave(question.id)}
-                              className="text-sm text-primary hover:text-primary-dark font-medium"
+                              className="flex items-center gap-1 text-sm text-primary hover:text-primary-dark font-medium transition-colors"
+                              aria-label={`Save question ${index + 1}`}
                             >
-                              Save
+                              <Icon name="check" size="sm" aria-hidden="true" />
+                              <span>Save</span>
                             </button>
                             <button
                               onClick={() => setEditingId(null)}
-                              className="text-sm text-gray-600 hover:text-gray-700 font-medium"
+                              className="text-sm text-gray-600 hover:text-gray-700 font-medium transition-colors"
+                              aria-label="Cancel editing"
                             >
                               Cancel
                             </button>
@@ -195,19 +227,19 @@ export default function QuestionsPage({ params }: { params: { id: string } }) {
 
                     {/* Feedback Section */}
                     {feedback && question.hasFeedback && (
-                      <div className="mt-4 pt-4 border-t-2 border-[#ff9800]">
-                        <div className="flex items-start">
-                          <span className="text-xl mr-2">💬</span>
+                      <div className="mt-4 pt-4 border-t-2 border-[#ff9800] bg-[#fff8f0] -mx-6 -mb-6 px-6 pb-6 rounded-b-lg">
+                        <div className="flex items-start gap-3">
+                          <Icon name="comment" className="text-[#ff9800] mt-0.5 flex-shrink-0" aria-label="Feedback" />
                           <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="font-semibold text-sm text-[#ff9800]">
+                            <div className="flex items-center gap-2 mb-2">
+                              <span className="font-semibold text-sm text-[#e65100]">
                                 Bord Bia Feedback
                               </span>
                               <span className="text-xs text-gray-500">
-                                • {getTimeAgo(feedback.createdAt)}
+                                {getTimeAgo(feedback.createdAt)}
                               </span>
                             </div>
-                            <p className="text-sm text-gray-700">{feedback.text}</p>
+                            <p className="text-sm text-gray-800 leading-relaxed">{feedback.text}</p>
                           </div>
                         </div>
                       </div>
@@ -219,22 +251,39 @@ export default function QuestionsPage({ params }: { params: { id: string } }) {
               {/* Add New Question */}
               <button
                 onClick={handleAddQuestion}
-                className="w-full border-2 border-dashed border-gray-300 rounded-lg p-6 text-gray-600 hover:border-primary hover:text-primary transition-colors"
+                className="w-full border-2 border-dashed border-gray-300 rounded-lg p-6 text-gray-600 hover:border-primary hover:text-primary transition-all duration-200 hover:bg-primary/5"
+                aria-label="Add new research question"
               >
-                <span className="text-lg font-semibold">+ Add New Question</span>
-                <p className="text-sm mt-1">Add another research question for your brand</p>
+                <div className="flex items-center justify-center gap-2">
+                  <Icon name="plus" size="md" aria-hidden="true" />
+                  <span className="text-lg font-semibold">Add New Question</span>
+                </div>
+                <p className="text-sm mt-2">Add another research question for your brand</p>
               </button>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-0">
               <Link href={`/configurations/${config.id}/overview`}>
-                <Button variant="text">← Back</Button>
+                <Button
+                  variant="text"
+                  leftIcon={<Icon name="chevronLeft" size="sm" />}
+                  size="md"
+                >
+                  Back
+                </Button>
               </Link>
               <div className="flex gap-3">
-                <Button variant="secondary">Save Progress</Button>
-                <Button variant="primary" onClick={handleContinue}>
-                  Continue to Category →
+                <Button variant="secondary" size="md">
+                  Save Progress
+                </Button>
+                <Button
+                  variant="primary"
+                  onClick={handleContinue}
+                  rightIcon={<Icon name="chevronRight" size="sm" />}
+                  size="md"
+                >
+                  Continue to Category
                 </Button>
               </div>
             </div>
