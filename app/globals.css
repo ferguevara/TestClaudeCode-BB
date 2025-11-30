@@ -6,39 +6,68 @@
   html {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
       Ubuntu, Cantarell, sans-serif;
+    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-gray-50 text-gray-900;
   }
+
+  /* Focus visible styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
 }
 
 @layer components {
-  /* Button Styles */
+  /* Button Styles - Enhanced with states */
   .btn-primary {
-    @apply bg-primary text-white px-6 py-3 rounded-md font-semibold transition-colors hover:bg-primary-dark;
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold
+           transition-all duration-200 ease-in-out
+           hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0
+           focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
   }
 
   .btn-secondary {
-    @apply bg-white text-primary border-2 border-primary px-6 py-3 rounded-md font-semibold transition-colors hover:bg-primary-light;
+    @apply bg-white text-primary border-2 border-primary px-6 py-3 rounded-lg font-semibold
+           transition-all duration-200 ease-in-out
+           hover:bg-primary-light hover:shadow-md hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0
+           focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
   }
 
   .btn-text {
-    @apply bg-transparent text-gray-600 px-4 py-3 hover:text-gray-900;
+    @apply bg-transparent text-gray-600 px-4 py-3
+           transition-colors duration-200
+           hover:text-gray-900 hover:bg-gray-100 rounded-lg
+           focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2;
   }
 
-  /* Card Styles */
+  /* Card Styles - Enhanced with depth */
   .card {
-    @apply bg-white rounded-lg shadow-sm p-6;
+    @apply bg-white rounded-lg shadow-sm p-6
+           transition-shadow duration-200
+           hover:shadow-md;
   }
 
-  /* Badge Styles */
+  .card-interactive {
+    @apply bg-white rounded-lg shadow-sm p-6
+           transition-all duration-200 cursor-pointer
+           hover:shadow-lg hover:-translate-y-1
+           active:translate-y-0 active:shadow-md;
+  }
+
+  /* Badge Styles - Enhanced */
   .badge {
-    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold
+           transition-colors duration-150;
   }
 
   .badge-success {
-    @apply bg-[#e6f7f3] text-[#009B77];
+    @apply bg-[#e6f7f3] text-[#007a5e];
   }
 
   .badge-warning {
@@ -46,24 +75,110 @@
   }
 
   .badge-alert {
-    @apply bg-[#fff3e0] text-[#ff9800];
+    @apply bg-[#fff3e0] text-[#e65100];
   }
 
   .badge-neutral {
-    @apply bg-gray-100 text-gray-600;
+    @apply bg-gray-100 text-gray-700;
   }
 
-  /* Input Styles */
+  .badge-info {
+    @apply bg-blue-50 text-blue-700;
+  }
+
+  .badge-error {
+    @apply bg-red-50 text-red-700;
+  }
+
+  /* Input Styles - Enhanced with states */
   .input {
-    @apply border-2 border-gray-300 rounded-md px-4 py-3 transition-colors focus:border-primary focus:outline-none;
+    @apply border-2 border-gray-300 rounded-lg px-4 py-3
+           transition-all duration-200
+           focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-20
+           disabled:bg-gray-100 disabled:cursor-not-allowed
+           placeholder:text-gray-400;
   }
 
-  /* Progress Bar */
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500 focus:ring-opacity-20;
+  }
+
+  .input-success {
+    @apply border-green-500 focus:border-green-500 focus:ring-green-500 focus:ring-opacity-20;
+  }
+
+  /* Progress Bar - Enhanced animations */
   .progress-bar {
     @apply h-2 bg-gray-200 rounded-full overflow-hidden;
   }
 
   .progress-bar-fill {
-    @apply h-full bg-primary transition-all duration-300;
+    @apply h-full bg-primary transition-all duration-500 ease-out;
+  }
+
+  /* Link Styles */
+  .link {
+    @apply text-primary hover:text-primary-dark underline-offset-2
+           transition-colors duration-150
+           hover:underline
+           focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:rounded;
+  }
+
+  /* Skip Navigation - Accessibility */
+  .skip-nav {
+    @apply absolute -top-40 left-0 bg-primary text-white px-6 py-3 rounded-br-lg
+           focus:top-0 z-50 font-semibold
+           transition-all duration-200;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slideIn {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+}
+
+/* Utility classes for elevation system */
+@layer utilities {
+  .elevation-1 {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .elevation-2 {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  .elevation-3 {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .elevation-4 {
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   }
 }

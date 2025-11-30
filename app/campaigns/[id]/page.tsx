@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/Badge'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { ProgressCircle } from '@/components/ui/ProgressCircle'
 import { Button } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 import { campaigns, brands, configurations } from '@/lib/mockData'
 
 export default function CampaignDetailPage({ params }: { params: { id: string } }) {
@@ -86,17 +87,28 @@ export default function CampaignDetailPage({ params }: { params: { id: string } 
       <Header />
       <Navigation />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumbs */}
-        <div className="mb-6 text-sm text-gray-600">
-          <Link href="/projects" className="hover:text-primary">Projects</Link>
-          <span className="mx-2">›</span>
-          <span className="text-gray-900">{campaign.year} Campaign</span>
-        </div>
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm">
+          <ol className="flex items-center gap-2 text-gray-600">
+            <li>
+              <Link href="/projects" className="hover:text-primary transition-colors flex items-center gap-1">
+                <Icon name="home" size="sm" aria-hidden="true" />
+                <span>Projects</span>
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <Icon name="chevronRight" size="sm" className="text-gray-400" />
+            </li>
+            <li className="text-gray-900 font-medium" aria-current="page">
+              {campaign.year} Campaign
+            </li>
+          </ol>
+        </nav>
 
         <div className="mb-8">
-          <h2 className="text-3xl font-bold mb-2">{campaign.year} Campaign</h2>
-          <p className="text-gray-600">
+          <h2 className="text-3xl font-bold mb-2 text-gray-900">{campaign.year} Campaign</h2>
+          <p className="text-gray-600 text-lg">
             Configure and manage your brand research for all markets and categories
           </p>
         </div>
@@ -113,12 +125,16 @@ export default function CampaignDetailPage({ params }: { params: { id: string } 
                   <div className="flex items-start justify-between mb-4">
                     <div>
                       <div className="flex items-center gap-3 mb-1">
-                        <h3 className="text-xl font-bold">{brand.name}</h3>
+                        <h3 className="text-xl font-bold text-gray-900">{brand.name}</h3>
                         {hasFeedback && (
-                          <Badge variant="alert">⚠️ Feedback Received</Badge>
+                          <Badge variant="alert" icon={<Icon name="warning" size="sm" />}>
+                            Feedback Received
+                          </Badge>
                         )}
                       </div>
-                      <p className="text-sm text-gray-600">{configs.length} configurations</p>
+                      <p className="text-sm text-gray-600">
+                        {configs.length} configuration{configs.length !== 1 ? 's' : ''}
+                      </p>
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-bold text-primary mb-1">{Math.round(progress)}%</div>
@@ -179,8 +195,14 @@ export default function CampaignDetailPage({ params }: { params: { id: string } 
                 </div>
 
                 {/* Add Configuration Button */}
-                <button className="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-gray-600 hover:border-primary hover:text-primary transition-colors">
-                  <span className="text-lg font-semibold">+ Add Configuration</span>
+                <button
+                  className="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-gray-600 hover:border-primary hover:text-primary transition-all duration-200 hover:bg-primary/5"
+                  aria-label="Add new configuration"
+                >
+                  <div className="flex items-center justify-center gap-2">
+                    <Icon name="plus" size="md" aria-hidden="true" />
+                    <span className="text-lg font-semibold">Add Configuration</span>
+                  </div>
                   <p className="text-sm mt-1">Add a new market and category combination</p>
                 </button>
               </Card>
@@ -190,9 +212,15 @@ export default function CampaignDetailPage({ params }: { params: { id: string } 
 
         {/* Add Brand Button */}
         <div className="mt-6">
-          <button className="w-full border-2 border-dashed border-gray-300 rounded-lg p-6 text-gray-600 hover:border-primary hover:text-primary transition-colors">
-            <span className="text-xl font-semibold">+ Add Brand</span>
-            <p className="text-sm mt-1">Add another brand to your campaign</p>
+          <button
+            className="w-full border-2 border-dashed border-gray-300 rounded-lg p-6 text-gray-600 hover:border-primary hover:text-primary transition-all duration-200 hover:bg-primary/5"
+            aria-label="Add new brand"
+          >
+            <div className="flex items-center justify-center gap-2">
+              <Icon name="plus" size="lg" aria-hidden="true" />
+              <span className="text-xl font-semibold">Add Brand</span>
+            </div>
+            <p className="text-sm mt-2">Add another brand to your campaign</p>
           </button>
         </div>
       </main>
