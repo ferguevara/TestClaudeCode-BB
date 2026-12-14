@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faceless income ideas</title>
+<meta name="claude:search" content="A ranked, filterable guide to 50 faceless, automated and scalable online income models, each checked against recent platform data, surveys and policy changes. Set skills, budget, hours, risk and goal to re-rank the ideas by fit, then shortlist favourites. Newspaper-style layout with fit bars and idea cards showing typical monthly revenue, yearly ceiling, costs, risk meters and sources. Similar to a side-hustle comparison, business idea database or opportunity scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff4f0,#271d19);--ink:light-dark(#1a1817,#f6ebe6);--mut:light-dark(#5a4d48,#c2b2ab);--line:light-dark(#efc8bd,#40312b);--teal:light-dark(#0d7680,#5cc0c7);--claret:light-dark(#990f3d,#ff7da5);--on:light-dark(#fff,#10201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--teal)}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:6px 0 14px;max-width:22ch;letter-spacing:-.01em}
+h2{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px}
+h3{font-size:18px;line-height:1.25;margin:0;font-weight:800}
+.kick{color:var(--mut);font-size:14px;margin:0}
+.deck{font-size:18px;max-width:66ch;margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px 28px;border-top:2px solid var(--ink);padding-top:16px}
+.stats b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1;color:var(--claret)}
+.stats p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.stats a{color:inherit}
+nav.scroll{display:flex;gap:6px;flex-wrap:nowrap;padding:10px 0 0}
+nav.scroll a{flex:none;padding:10px 14px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:28px;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.fitbox{order:-1}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{font-size:22px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend,label.l{font-weight:600;font-size:14px;margin-bottom:6px;display:block;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button.plain{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+ol.bars{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.bars a{color:var(--ink);font-weight:600;text-decoration:none}
+.bars a:hover{text-decoration:underline}
+.bars .bar{grid-column:1/-1;height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.bars li:first-child .bar i{background:var(--claret)}
+.bars small{color:var(--mut);font-size:14px;text-align:end}
+.bars .sc{font-weight:800}
+.tools{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:18px 0 8px}
+@media(max-width:760px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools .q{grid-column:1/-1}}
+.tools label{font-size:14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 14px}
+.row label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card header{display:flex;gap:10px;align-items:flex-start}
+.card header h3{flex:1}
+.num{font-weight:800;color:var(--mut);font-size:15px;min-width:2ch}
+.save{font:inherit;font-size:14px;min-height:44px;min-width:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin-top:-10px}
+.save[aria-pressed=true]{background:var(--claret);border-color:var(--claret);color:#fff}
+.meta{margin:0;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.meta b{color:var(--ink)}
+.v{font-weight:700;font-size:13px;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor}
+.v-Strong{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.v-Viable{color:var(--ink)}
+.v-Tough{color:var(--claret)}
+.card p{margin:0;font-size:15px}
+dl.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:10px 0;border-block:1px solid var(--line)}
+dl.nums dt{font-size:13px;color:var(--mut)}
+dl.nums dd{margin:0;font-weight:800;font-size:17px}
+dl.nums div:first-child dd{color:var(--teal)}
+.meters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px;font-size:13px;color:var(--mut)}
+.m{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.d{display:inline-flex;gap:3px}
+.d b{width:10px;height:10px;border-radius:2px;background:var(--line)}
+.d b.on{background:var(--teal)}
+.bad b.on{background:var(--claret)}
+.src{font-size:13px}
+.src a{margin-right:10px;display:inline-block;max-width:100%}
+.x b{color:var(--claret)}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.fail{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px;margin-top:14px}
+.fail div{border-top:2px solid var(--bg);padding:12px 0 18px}
+.fail h3{color:light-dark(#ff9bb8,#990f3d)}
+.fail p{margin:6px 0 0;font-size:15px}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px}
+.method h3{margin-top:14px}
+.method p,.method li{font-size:15px}
+.method ul{padding-left:18px;margin:6px 0}
+.dark{background:var(--ink);color:var(--bg)}
+.dark a{color:var(--bg)}
+.dark h2{color:var(--bg)}
+ol.srcs{columns:2 320px;column-gap:32px;font-size:14px;padding-left:20px}
+ol.srcs li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+footer.band{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.bars .bar i{transition:width .35s ease}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <p class="kick">50 faceless, automated, scalable income models · checked against 2025–2026 data · 14 Dec 2026</p>
+  <h1>Most automated income pays its median operator almost nothing</h1>
+  <p class="deck">Every model below was checked against platform reports, surveys and policy changes. The pattern is the same across all of them: the median is near zero, and the people who win pair a skill they already have with an audience they own. Set your profile and all 50 re-rank by fit.</p>
+  <div class="stats">
+    <div><b>&lt;$50/mo</b><p>Median app revenue one year after launch (<a href="https://www.techrepublic.com/article/news-apps-revenue-developers/">RevenueCat 2025</a>)</p></div>
+    <div><b>$145/mo</b><p>Median of 3,787 revenue-making indie SaaS, self-reported (<a href="https://bigideasdb.com/state-of-indie-saas-revenue-2026">BigIdeasDB</a>)</p></div>
+    <div><b>44%</b><p>Of 146,000 Gumroad products never made a sale (<a href="https://dev.to/insightraider/how-to-sell-digital-products-on-gumroad-in-2026-146k-products-analyzed-4ddp">vendor scrape</a>)</p></div>
+    <div><b>44%</b><p>Of indie authors earn $100 a month or less (<a href="https://www.writtenwordmedia.com/2025-indie-author-survey-results/">Written Word Media 2025</a>)</p></div>
+  </div>
+  <nav class="scroll" aria-label="Sections"><a href="#fit">Best fits</a><a href="#all">All 50</a><a href="#failed">Failed checks</a><a href="#method">How to read it</a><a href="#sources">Sources</a></nav>
+</div></section>
+
+<section class="band" id="fit" style="padding-top:0"><div class="wrap top">
+  <form class="panel" id="prof" aria-labelledby="ph">
+    <h2 id="ph">Your profile</h2>
+    <fieldset><legend>Skills you have (tap to toggle)</legend><div class="chips" id="skills"></div></fieldset>
+    <div class="grid2">
+      <div><label class="l" for="budget">Money to start</label><select id="budget"><option value="500">Under $500</option><option value="5000">$500–5k</option><option value="25000">$5k–25k</option><option value="100000">$25k+</option></select></div>
+      <div><label class="l" for="hours">Time per week</label><select id="hours"><option value="5">About 5 hours</option><option value="10">About 10 hours</option><option value="20">About 20 hours</option><option value="40">Full time</option></select></div>
+      <div><label class="l" for="risk">Risk tolerance</label><select id="risk"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></div>
+      <div><label class="l" for="goal">Goal</label><select id="goal"><option value="cash">Cash within months</option><option value="bal">Balanced</option><option value="asset">Build a big asset</option></select></div>
+    </div>
+    <p class="note">Starting profile assumes coding, design and research skills, under $5k and 10 hours a week. Your choices are saved in this browser.</p>
+    <p style="margin:10px 0 0"><button type="button" class="plain" id="reset">Reset profile</button></p>
+  </form>
+  <div class="fitbox">
+    <h2>Your 10 best fits</h2>
+    <p class="note" id="psum"></p>
+    <ol class="bars" id="bars"></ol>
+    <p class="note">Bar = fit score out of 100. Right side = typical monthly revenue at month 12 for someone who keeps going.</p>
+  </div>
+</div></section>
+
+<section class="band" id="all" style="padding-top:0"><div class="wrap">
+  <h2>All 50, verified</h2>
+  <p class="note">Each card shows what the evidence says, its quality, and the risk that matters most. Tough means the data says most people lose; it can still work with an edge.</p>
+  <div class="tools">
+    <div class="q"><label for="q">Search</label><input type="search" id="q" placeholder="e.g. newsletter, Shopify, video"></div>
+    <div><label for="cat">Category</label><select id="cat"><option value="">All categories</option></select></div>
+    <div><label for="ver">Verdict</label><select id="ver"><option value="">All verdicts</option><option>Strong</option><option>Viable</option><option>Tough</option></select></div>
+    <div><label for="sort">Sort by</label><select id="sort"><option value="fit">Fit for me</option><option value="typ">Typical month</option><option value="cap">Year cap</option><option value="ttm">Fastest first revenue</option><option value="cost">Lowest start cost</option><option value="auto">Most automated</option></select></div>
+  </div>
+  <div class="row"><label><input type="checkbox" id="only"> Shortlist only</label><span class="note" id="count" style="margin:0"></span></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band dark" id="failed"><div class="wrap">
+  <h2>Popular ideas that failed verification</h2>
+  <p style="max-width:66ch;margin:0">These are pushed widely as passive income, but current evidence says skip them or use them only as a side channel.</p>
+  <div class="fail" id="fails"></div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <h2>How to read the numbers</h2>
+  <div class="method">
+    <div>
+      <h3>Typical month 12</h3>
+      <p>What someone who keeps working for about 12 months can expect, roughly the 60th–80th percentile of people who don’t quit. Counting everyone who starts, the median for almost every model is close to $0.</p>
+      <h3>Realistic year cap</h3>
+      <p>What the top ~5% of solo or two-person operators reach per year. Outliers go far higher (Roblox’s top 10 averaged $33.9M) but you can’t plan for them.</p>
+      <h3>Evidence quality</h3>
+      <ul><li><b>Platform data</b>: the platform’s own payouts or terms.</li><li><b>Survey/press</b>: independent surveys or reporting.</li><li><b>Vendor/self-reported</b>: tool sellers or founders, often promotional.</li><li><b>Estimate</b>: no direct data found; inferred from similar models.</li></ul>
+    </div>
+    <div>
+      <h3>Fit score</h3>
+      <p>Skills match 30 · automation, scale and facelessness 15 · budget 15 · risk 15 · goal 15 · hours 10. Then multiplied by 1.0 for Strong, 0.9 for Viable and 0.75 for Tough, and trimmed slightly for weaker evidence (×0.95 vendor/self-reported, ×0.9 estimate).</p>
+      <h3>Meters</h3>
+      <p>Automation, scale and faceless: more is better (teal). Competition and platform/AI risk: more is worse (claret). Each is scored 1–5.</p>
+    </div>
+    <div>
+      <h3>Other things worth weighing</h3>
+      <ul>
+        <li><b>Exit value.</b> Software, newsletters and directories sell for multiples of profit; template income and accounts mostly don’t.</li>
+        <li><b>Platform dependency.</b> Etsy, YouTube, Amazon and Spotify all changed rules in 2025–2026. Own an email list wherever you can.</li>
+        <li><b>AI cuts both ways.</b> Whatever AI makes cheap for you is cheap for everyone: App Store releases rose 24% in 2025 while downloads barely grew.</li>
+        <li><b>Tax and legal.</b> Use a merchant-of-record checkout (Gumroad, Lemon Squeezy, Paddle) to handle VAT on digital goods. Scraping and datasets need lawful sources and data-protection care. KDP, Etsy and YouTube require AI disclosure.</li>
+        <li><b>Faceless isn’t nameless.</b> Payouts, contracts and taxes still need your identity; a brand or pen name only keeps your face off camera.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <p style="margin:0;max-width:66ch">Many figures come from vendors or self-reports and are marked as such on each card. Check the original before relying on a number.</p>
+  <ol class="srcs" id="srcs"></ol>
+</div></section>
+
+<footer class="band"><div class="wrap">Research compiled 14 Dec 2026. Not financial advice; revenue ranges are estimates built on the sources listed.</div></footer>
+
+<script>
+{
+const SK={dev:'Coding',design:'Design',writing:'Writing',media:'Video & audio',research:'Research & data',growth:'Marketing & SEO'};
+const S={
+yt:['YouTube RPM by niche (Fluxnote)','https://fluxnote.io/blog/youtube-rpm-by-niche-the-definitive-2026-data'],
+ytp:['YouTube inauthentic-content update (Plagiarism Today)','https://www.plagiarismtoday.com/2025/07/08/youtube-targets-inauthentic-content/'],
+flp:['Flippa 2025 M&A insights','https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/'],
+dig:['Shorts vs long-form revenue (Digiday)','https://digiday.com/media/how-youtube-shorts-revenue-compares-to-long-form-video-revenue-for-creators'],
+tt:['TikTok Creator Rewards RPM (Influencer Marketing Hub)','https://influencermarketinghub.com/tiktok-creator-rewards/'],
+mla:['Multi-language audio (YouTube blog)','https://blog.youtube/news-and-events/multi-language-audio/'],
+bh:['State of Newsletters 2026 (beehiiv)','https://www.beehiiv.com/blog/beehiiv-the-state-of-newsletters-2026'],
+bhp:['State of Paid Newsletters 2026 (beehiiv)','https://www.beehiiv.com/blog/the-state-of-paid-newsletters-2026.md'],
+sub:['Substack passes 5M paid (Tubefilter)','https://www.tubefilter.com/2025/03/12/substack-five-million-paid-subscribers-journalist-reporter-newsletter/'],
+wwm:['2025 Indie Author Survey (Written Word Media)','https://www.writtenwordmedia.com/2025-indie-author-survey-results/'],
+kdp:['KDP Select fund (Amazon)','https://kdp.amazon.com/en_US/earn'],
+kdpm:['KDP title earnings model (Profitable.app)','https://profitable.app/kdp/stats/author-earnings'],
+vv:['KDP Virtual Voice (The Bookseller)','https://thebookseller.com/news/kdp-tests-virtual-voice-narrated-audiobooks-in-the-us'],
+gum:['146k Gumroad products analysed (DEV)','https://dev.to/insightraider/how-to-sell-digital-products-on-gumroad-in-2026-146k-products-analyzed-4ddp'],
+not:['Notion template earnings (InsightRaider)','https://insightraider.com/en/answers/how-much-can-you-make-selling-notion-templates-on-gumroad'],
+ety:['Etsy earnings (Printify)','https://printify.com/blog/how-much-can-you-make-on-etsy/'],
+etp:['Etsy AI policy, Oct 2026 (Digital Commerce 360)','https://digitalcommerce360.com/2026/10/26/etsy-ai-policy'],
+fr:['Framer Creators program','https://framer.com/creators'],
+env:['Envato passes $1B paid to authors (WP Tavern)','https://wptavern.com/envato-passes-1-billion-in-community-earnings-while-continuing-to-aggressively-market-its-elements-subscription-against-marketplace-authors'],
+evs:['Envato Elements subscriber share','https://help.elements.envato.com/hc/en-us/articles/360000629446-Subscriber-Share'],
+fig:['Where to sell Figma templates (TemplateTrip)','https://www.templatetrip.com/blog/top-websites-to-sell-figma-templates-2026'],
+fig2:['Selling UI kits as a developer (DEV)','https://dev.to/_6638a39c349d7e9c85ee20/selling-ui-kits-icons-and-design-assets-as-a-developer-in-2026-1jbi'],
+ado:['Adobe Stock royalty details','https://helpx.adobe.com/stock/contributor/help/royalty-details.html'],
+adb:['Adobe 2025 Firefly bonus','https://community.adobe.com/t5/stock-contributors-discussions/announcing-the-2025-firefly-bonus-for-contributors/td-p/15509635'],
+bb:['Selling footage to AI (Bloomberg)','https://www.bloomberg.com/news/articles/2025-01-10/youtubers-are-selling-their-unused-video-footage-to-ai-companies'],
+sem:['AI licensing for creators (Semafor)','https://www.semafor.com/article/10/30/2025/the-ai-boom-is-turning-old-content-into-cash-cows-for-creators'],
+ud:['Udemy subscription terms update','https://teach.udemy.com/enabling-investment-subscription-terms-update/'],
+sk1:['Skool stats (Profitable.app)','https://profitable.app/skool/stats'],
+sk2:['Skool statistics (RevenueGeeks)','https://revenuegeeks.com/software/skool/statistics'],
+big:['State of indie SaaS revenue (BigIdeasDB)','https://bigideasdb.com/state-of-indie-saas-revenue-2026'],
+fm:['State of Micro-SaaS 2025 (Freemius)','https://freemius.com/blog/state-of-micro-saas-2025/'],
+flm:['Valuation multiples (Flippa)','https://flippa.com/blog/business-valuation-multipliers-by-industry/'],
+chr:['Freemium extension real numbers (DEV)','https://dev.to/ktg0215/real-numbers-freemium-chrome-extension-monetization-after-6-months-5hga'],
+exp:['ExtensionPay (Indie Hackers)','https://www.indiehackers.com/product/extensionpay'],
+shp:['Shopify app revenue share','https://shopify.dev/docs/apps/launch/distribution/revenue-share'],
+shp2:['Shopify Partner Program','https://www.shopify.com/partners'],
+rc:['State of Subscription Apps 2025 (RevenueCat)','https://revenuecat.com/state-of-subscription-apps-2025'],
+rct:['Most apps miss $1k/month (TechRepublic)','https://www.techrepublic.com/article/news-apps-revenue-developers/'],
+af:['Biggest App Store release year (Appfigures)','https://appfigures.com/resources/insights/20251205/2-the-app-store-just-logged-its-biggest-release-year-in-nearly-a-decade'],
+ap:['Apify $1M developer push (press release)','https://natlawreview.com/press-releases/apify-bets-1m-independent-developers-building-ais-missing-tools'],
+ap2:['Apify developer payouts','https://help.apify.com/en/articles/10057167-how-developer-payouts-work'],
+mcp:['State of MCP monetization 2026 (DEV)','https://dev.to/kirothebot/the-state-of-mcp-monetization-in-2026-where-builders-actually-get-paid-34k9'],
+mcp2:['Apify MCP for developers','https://apify.com/mcp/developers'],
+sf:['ShipFast revenue decline (AIIdeList, unverified)','https://aiidelist.com/blog/shipfast-revenue-collapse-marc-lou-2026'],
+sf2:['ShipFast case study (Starter Story)','https://www.starterstory.com/marc-lou-shipfast'],
+n8:['Create templates (n8n docs)','https://docs.n8n.io/contribute/create-templates'],
+n8f:['Do people pay for n8n templates? (n8n forum)','https://community.n8n.io/t/do-people-actually-pay-for-n8n-templates-or-only-for-someone-to-set-them-up/326627'],
+cg:['Poki vs CrazyGames revenue share (Playgama)','https://playgama.com/blog/business-faqs/poki-vs-crazygames-vs-gamedistribution-revenue-share/'],
+cg2:['Publishing on CrazyGames (Cinevva)','https://app.cinevva.com/guides/publish-game-crazygames'],
+rb:['Roblox annual economic impact report','https://about.roblox.com/newsroom/2025/09/roblox-annual-economic-impact-report'],
+rb2:['How Roblox impacts the global economy','https://about.roblox.com/newsroom/2025/12/how-roblox-impacts-the-global-economy'],
+tg:['Telegram Stars API','https://core.telegram.org/api/stars'],
+dir:['Frey Chu directory sites (Niche Pursuits)','https://www.nichepursuits.com/frey-chu-directory-sites/'],
+jb:['Job board passes $5k MRR (Indie Hackers)','https://www.indiehackers.com/post/my-job-board-has-passed-5k-mrr-after-3-years-of-building-527416c1c1'],
+cb:['Small publishers lose 60% of Google traffic (Neowin/Chartbeat)','https://www.neowin.net/news/report-ai-overviews-are-crushing-small-publishers-as-google-search-traffic-drops-60'],
+pg:['AI Overviews cut affiliate revenue 20–40% (Press Gazette)','https://pressgazette.co.uk/press-gazette-events/google-ai-overviews-leading-to-affiliate-revenue-drop-of-20-40-at-some-publishers/'],
+pew:['Pew AI Overview click study (9to5Google)','https://9to5google.com/2025/07/23/google-ai-overview-link-click-study/'],
+rr:['Rank and rent (Diggity Marketing)','https://diggitymarketing.com/rank-and-rent/'],
+rr2:['Rank and rent (Side Hustle Nation)','https://www.sidehustlenation.com/rank-and-rent-websites/'],
+mer:['Merch on Demand royalty change (Merch Titans)','https://merchtitans.com/blog/amazon-merch-royalty-changes-june-2026'],
+zz:['Zazzle vs Etsy royalties (Zazzle forum)','https://community.zazzle.com/t5/general-zazzle-discussion/recent-changes-amp-the-effect-on-royalties/td-p/201892'],
+js:['State of the Amazon Seller 2025 (Jungle Scout)','https://www.junglescout.com/resources/reports/amazon-seller-report-2025/'],
+tp:['Dropshipping success rate (TrueProfit)','https://trueprofit.io/blog/dropshipping-success-rate'],
+sh:['Dropshipping statistics (SaleHoo)','https://www.salehoo.com/learn/dropshipping-market-size'],
+sidn:['Global Domain Report 2026 (SIDN)','https://www.sidn.nl/en/news-and-blogs/global-domain-report-2026-stable-growth-in-the-domain-name-market'],
+dnw:['2025: the death of AdSense for Domains (Domain Name Wire)','https://domainnamewire.com/2025/12/31/2025-in-review-the-death-of-adsense-for-domains/'],
+oai:['Apps in ChatGPT (OpenAI)','https://openai.com/index/developers-can-now-submit-apps-to-chatgpt/'],
+vb:['ChatGPT app submissions (VentureBeat)','https://venturebeat.com/technology/openai-now-accepting-chatgpt-app-submissions-from-third-party-devs-launches'],
+hg:['Honeygain review (Frugal for Less)','https://www.frugalforless.com/honeygain-review/'],
+sp:['Music spam (Spotify newsroom)','https://newsroom.spotify.com/tag/music-spam/'],
+med:['Partner Program earnings (Medium help)','https://help.medium.com/hc/en-us/articles/360036691193'],
+med2:['Is Medium worth it in 2025?','https://blog.byburk.net/is-medium-worth-it-in-2025-an-honest-take-after-6-years']
+};
+const D=[
+{n:'Faceless long-form YouTube',c:'Content & media',w:'Explainers in a high-RPM niche (finance, software, business) with your script, an AI or own voice, and stock plus motion graphics.',t:[300,2500],cap:300000,cost:'$200–2k',cn:1000,ttm:8,h:15,a:3,s:4,f:5,k:4,r:3,sk:['media','writing'],v:'Viable',q:'Vendor/self-reported',ev:'Creator-reported long-form RPMs run about $10–25 per 1,000 views in finance and software and $2–5 in gaming (vendor-compiled, not official). YouTube’s 15 July 2025 update demonetizes mass-produced, repetitive uploads; faceless channels with original work stay eligible.',src:['yt','ytp','flp'],x:'Template-plus-AI-voice channels are exactly what the policy targets. Monetization needs 1,000 subscribers and 4,000 watch hours first.',go:'Pick a niche with $10+ RPM, script 10 videos before launch, publish 2 a week for 6 months.',ex:'Sellable: Flippa says YouTube deal volume rose 155% in 2025.'},
+{n:'Faceless Shorts and TikTok ad-share',c:'Content & media',w:'Short vertical videos paid from YouTube’s Shorts pool or TikTok’s Creator Rewards.',t:[50,600],cap:60000,cost:'$0–300',cn:100,ttm:4,h:10,a:4,s:3,f:5,k:5,r:4,sk:['media'],v:'Tough',q:'Survey/press',ev:'Long-form creators told Digiday their Shorts RPM stays under $0.20 per 1,000 views. TikTok Creator Rewards pays roughly $0.40–1.00 per 1,000 qualified views and needs 10k followers and videos over a minute.',src:['dig','tt'],x:'A million Shorts views is about $30–200. Treat it as a funnel, not the business.',go:'Only run it to feed a product, newsletter or long-form channel you own.',ex:'Weak: accounts sell for little and transfer badly.'},
+{n:'Multi-language faceless video network',c:'Content & media',w:'One script, published in 3–5 languages through dubbed audio tracks on the same videos.',t:[400,3000],cap:400000,cost:'$500–3k',cn:1500,ttm:9,h:15,a:4,s:5,f:5,k:3,r:3,sk:['media','writing'],v:'Viable',q:'Platform data',ev:'YouTube says creators who add multi-language audio tracks get over 25% of their watch time from viewers outside the video’s main language; auto-dubbing rolled out widely in 2025.',src:['mla'],x:'RPM in most dubbed markets is a fraction of US rates, so more views don’t mean proportionally more money.',go:'Add Spanish, Portuguese and German tracks to your 10 best videos and compare after 60 days.',ex:'Raises the sale value of a channel.'},
+{n:'Faceless social theme pages',c:'Content & media',w:'Instagram, TikTok or Pinterest pages in one niche, earning from sponsored posts and affiliate links.',t:[200,2000],cap:150000,cost:'$0–500',cn:200,ttm:6,h:10,a:3,s:3,f:5,k:5,r:4,sk:['design','growth'],v:'Tough',q:'Estimate',ev:'No reliable dataset found. Platform payouts are small (TikTok about $0.40–1.00 per 1,000 qualified views), so revenue depends on selling sponsor slots and affiliate clicks.',src:['tt'],x:'One ban or algorithm change can zero the income overnight.',go:'Choose a niche with products people buy, reach 10k followers, then sell one sponsor post a week.',ex:'Pages sell, at low multiples.'},
+{n:'Curated niche newsletter',c:'Content & media',w:'Weekly curated email for one industry or hobby, paid by sponsors, an ad network and referral Boosts.',t:[300,2000],cap:500000,cost:'$0–2k',cn:800,ttm:6,h:8,a:3,s:4,f:5,k:3,r:2,sk:['writing','research'],v:'Strong',q:'Platform data',ev:'beehiiv reports a 41% average open rate in 2025 and runs an ad network and Boosts that pay per placement or per referred reader. You own the list, so no algorithm can take it away.',src:['bh'],x:'Growth is the hard part; most lists stall under 1,000 readers.',go:'Publish weekly for 12 weeks, add a referral programme, sell a sponsor slot at 2,000 readers.',ex:'Sellable as an asset.'},
+{n:'Paid B2B intelligence newsletter',c:'Content & media',w:'A paid email or monthly report with analysis, data and benchmarks for professionals in one sector.',t:[500,4000],cap:400000,cost:'$0–1k',cn:300,ttm:4,h:10,a:2,s:4,f:5,k:2,r:2,sk:['research','writing'],v:'Strong',q:'Platform data',ev:'beehiiv paid-subscription revenue rose from about $8M (2024) to $19M (2025); median lifetime value per paid subscriber ranges $83–230 by category. Substack passed 5 million paid subscriptions in 2025.',src:['bhp','bh','sub'],x:'Needs insight readers can’t get from a free AI summary. Paid subscribers stay about 6–20 months, so churn never stops.',go:'Interview 10 target readers, publish a free monthly brief, open a $15–30/month tier at 1,000 readers.',ex:'Sellable; recurring revenue lifts the multiple.'},
+{n:'Kindle nonfiction under a pen name',c:'Content & media',w:'Short, practical nonfiction sold as ebook, paperback and Kindle Unlimited reads.',t:[50,800],cap:120000,cost:'$100–1k',cn:400,ttm:3,h:8,a:3,s:3,f:5,k:5,r:3,sk:['writing','research'],v:'Tough',q:'Survey/press',ev:'Written Word Media’s 2025 survey: 44% of indie authors earn $100 a month or less. Amazon’s Kindle Unlimited fund pays out about $63–67M a month (mid-2026).',src:['wwm','kdp'],x:'Amazon requires AI-content disclosure and caps new titles at 3 a day; low-effort AI books sink.',go:'Write 3 books in one sub-niche as a series and run small ads on the first.',ex:'Catalogues rarely sell; income keeps trickling.'},
+{n:'Low-content books',c:'Content & media',w:'Journals, logbooks, puzzle and colouring books printed on demand through KDP.',t:[30,500],cap:60000,cost:'$0–300',cn:100,ttm:2,h:6,a:4,s:3,f:5,k:5,r:3,sk:['design'],v:'Tough',q:'Vendor/self-reported',ev:'A sales-rank model estimates the median KDP title earns about $20 a month. The category is flooded with near-identical titles.',src:['kdpm'],x:'AI-generated interiors keep pushing prices down.',go:'Make 20 titles for one specific audience, not 200 generic ones.',ex:'Not sellable in practice.'},
+{n:'AI-narrated audiobooks',c:'Content & media',w:'Turn your existing KDP ebooks into synthetic-voice audiobooks at no cost.',t:[20,300],cap:40000,cost:'$0',cn:0,ttm:2,h:2,a:5,s:3,f:5,k:3,r:3,sk:['writing'],v:'Viable',q:'Platform data',ev:'KDP’s Virtual Voice beta: free narration, 40% royalty, list price $3.99–14.99, US store, invite-only. Audible Plus listening is paid from a separate fund.',src:['vv'],x:'Only an add-on; it needs ebooks that already sell.',go:'Enable it on every eligible title. It costs nothing.',ex:'Adds to catalogue income.'},
+{n:'Notion templates',c:'Digital products',w:'Productivity systems and business workspaces sold on Gumroad, Notion’s marketplace and Etsy.',t:[100,1500],cap:150000,cost:'$0–200',cn:50,ttm:2,h:6,a:5,s:4,f:5,k:5,r:3,sk:['design'],v:'Viable',q:'Vendor/self-reported',ev:'A scrape of 146,000 Gumroad products found 44% never made a sale; active Notion sellers average about $1,800 a month. Sellers with 2–3 products averaged 706 sales versus 269 for one.',src:['gum','not'],x:'Notion AI can build a template on request, which squeezes simple ones.',go:'Build for one profession (e.g. agency client portals) and ship 3 related templates.',ex:'Small; a bundle plus email list can sell.'},
+{n:'Spreadsheet and financial-model templates',c:'Digital products',w:'Excel or Google Sheets models, calculators and trackers for founders, analysts and investors.',t:[100,2000],cap:150000,cost:'$0–200',cn:50,ttm:2,h:6,a:5,s:4,f:5,k:3,r:2,sk:['research'],v:'Viable',q:'Estimate',ev:'No dedicated dataset; estimated from Gumroad and Etsy template data. Business buyers pay more than consumers for a model that saves hours of work.',src:['gum'],x:'Trust is everything: show the formulas, example outputs and version notes.',go:'Build one model for a job you know well and list it on Gumroad and Etsy.',ex:''},
+{n:'Etsy printables and planners',c:'Digital products',w:'Digital planners, trackers, wall art and worksheets sold as instant downloads.',t:[100,1000],cap:100000,cost:'$50–500',cn:200,ttm:2,h:8,a:5,s:3,f:5,k:5,r:4,sk:['design'],v:'Tough',q:'Vendor/self-reported',ev:'Printify puts the median Etsy seller near $574 a month, with top shops above $10,000. In October 2026 Etsy banned AI-generated instructional downloads (recipes, patterns, how-tos) and fully bot-made listings.',src:['ety','etp'],x:'Detection now targets AI listings; listing fees and Etsy Ads eat margin.',go:'Niche down (e.g. planners for nurses): 30 quality listings with real previews.',ex:'Shops sell rarely and cheaply.'},
+{n:'Framer website templates',c:'Digital products',w:'Ready-made Framer sites for a specific use, sold in Framer’s marketplace.',t:[300,5000],cap:250000,cost:'$0',cn:0,ttm:2,h:10,a:5,s:4,f:5,k:4,r:3,sk:['design'],v:'Strong',q:'Platform data',ev:'Framer paid creators $6.5M in 2025 and creators keep 100% of template sales. Self-reported top creators show $13–24k months; most report hundreds to low thousands, and some saw sales tighten in 2026.',src:['fr'],x:'One-platform dependency; Framer’s own AI site generator competes with templates.',go:'Ship 3 templates for narrow uses (SaaS changelog, clinic, agency) and iterate on the one that sells.',ex:'Not transferable; income only.'},
+{n:'Website themes on Envato',c:'Digital products',w:'WordPress, Shopify or HTML themes sold on ThemeForest and Envato Elements.',t:[200,3000],cap:300000,cost:'$0',cn:0,ttm:3,h:15,a:4,s:4,f:5,k:5,r:3,sk:['dev','design'],v:'Viable',q:'Platform data',ev:'Envato has paid authors over $1B all-time. Elements shares 50% of net subscription revenue by usage, and final earnings can lag up to two months.',src:['env','evs'],x:'Heavy support load, and subscription bundling lowers pay per item.',go:'Find an under-served category and ship with docs and demo content.',ex:'Author accounts occasionally sell.'},
+{n:'Figma UI kits and design systems',c:'Digital products',w:'Component libraries, dashboards and app kits for designers and developers.',t:[200,2000],cap:180000,cost:'$0',cn:0,ttm:2,h:10,a:5,s:4,f:5,k:4,r:3,sk:['design'],v:'Viable',q:'Vendor/self-reported',ev:'Estimates put top Figma kit sellers at $5–15k a month. UI8 pays sellers roughly 30–50%, so many sell direct through Gumroad. No audited data.',src:['fig','fig2'],x:'AI UI generators commoditize generic kits; go deep on one domain.',go:'Package production-grade components with matching React/Tailwind code; that pairing is rarer.',ex:''},
+{n:'Icon, illustration and 3D packs',c:'Digital products',w:'Consistent asset sets sold on Gumroad, UI8, Envato and Creative Market.',t:[100,1000],cap:100000,cost:'$0',cn:0,ttm:2,h:8,a:5,s:4,f:5,k:4,r:4,sk:['design'],v:'Tough',q:'Estimate',ev:'No dataset found; estimated from Envato and UI8 payout models. Generic packs compete directly with AI image tools.',src:['evs','fig2'],x:'Generic styles are the first thing AI replaces.',go:'Make consistent sets for one use (e.g. fintech app icons) with SVG and Figma source files.',ex:''},
+{n:'Photo presets and video LUTs',c:'Digital products',w:'Lightroom presets and colour-grading LUTs for photographers and editors.',t:[50,800],cap:80000,cost:'$0–200',cn:100,ttm:2,h:5,a:5,s:3,f:4,k:5,r:3,sk:['media','design'],v:'Tough',q:'Estimate',ev:'No dataset found. Gumroad data shows sellers who earn well almost always have an owned audience first.',src:['gum'],x:'Saturated; sells on the reputation of your photos.',go:'Only start if you already post photo or video work people admire.',ex:''},
+{n:'Stock photos and AI images',c:'Digital products',w:'Photos, vectors and labelled AI images licensed through Adobe Stock and similar agencies.',t:[20,400],cap:30000,cost:'$0',cn:0,ttm:2,h:6,a:4,s:3,f:5,k:5,r:4,sk:['design','media'],v:'Tough',q:'Platform data',ev:'Adobe pays a 33% royalty on photos, vectors and illustrations (about $0.99 per licence on a typical plan) and accepts labelled generative-AI images. It paid contributors a one-off Firefly training bonus in September 2025.',src:['ado','adb'],x:'Cents per download against millions of AI images.',go:'Shoot or render series around business topics buyers search for; upload in batches.',ex:''},
+{n:'Stock video and motion templates',c:'Digital products',w:'Real footage, B-roll and motion-graphics templates for stock agencies.',t:[50,800],cap:60000,cost:'$500–3k',cn:1500,ttm:3,h:8,a:4,s:3,f:5,k:4,r:3,sk:['media'],v:'Viable',q:'Platform data',ev:'Adobe pays 35% on video licences; Envato Elements shares 50% of net subscription revenue by usage. Real footage holds value better than stills as AI floods images.',src:['ado','evs'],x:'Gear and travel costs; slow to compound.',go:'Film workplaces or processes AI still renders badly (labs, factories, local streets).',ex:''},
+{n:'Stock music and sound effects',c:'Digital products',w:'Library music, loops and sound effects for video creators and games.',t:[50,800],cap:80000,cost:'$200–2k',cn:800,ttm:3,h:8,a:4,s:3,f:5,k:4,r:4,sk:['media'],v:'Tough',q:'Estimate',ev:'No dataset found; estimated from Envato’s usage-share model. AI music generators pressure generic library tracks.',src:['evs','sp'],x:'Anti-spam rules and AI tools squeeze generic music.',go:'Specialize in usable beds for corporate video, podcasts or games, with stems.',ex:''},
+{n:'Licensing footage to AI companies',c:'Digital products',w:'License raw video you already own (archives, B-roll, drone) for AI model training.',t:[0,1000],cap:50000,cost:'$0',cn:0,ttm:2,h:3,a:4,s:2,f:5,k:2,r:4,sk:['media'],v:'Viable',q:'Survey/press',ev:'Bloomberg reports AI companies paying about $1–4 per minute of footage. Troveo typically pays $0.75–3 a minute, with premiums for 4K and drone; one creator reports $33+ per hour of content.',src:['bb','sem'],x:'Often exclusive AI-training rights, and demand depends on AI labs’ appetite. Income is lumpy.',go:'Count your archive in hours, then get quotes from 2–3 licensing marketplaces.',ex:''},
+{n:'Screencast online course',c:'Digital products',w:'Screen-recorded course teaching a specific workflow, sold on your own site and optionally Udemy.',t:[100,1500],cap:200000,cost:'$100–1k',cn:300,ttm:3,h:12,a:4,s:4,f:4,k:4,r:4,sk:['dev','writing'],v:'Viable',q:'Platform data',ev:'Udemy cut instructors’ subscription revenue share to 17.5% in 2025, with 15% scheduled for 2026 (37% on marketplace sales). Selling on your own site keeps about 90% or more.',src:['ud'],x:'AI tutors shrink demand for beginner topics; teach applied, niche workflows.',go:'Pre-sell the outline to 20 people before recording.',ex:''},
+{n:'Paid community under a brand',c:'Digital products',w:'Paid membership with lessons, templates and a forum on Skool or similar, run as a brand rather than a face.',t:[500,3000],cap:300000,cost:'$100/mo',cn:100,ttm:3,h:10,a:2,s:3,f:3,k:4,r:3,sk:['writing','growth'],v:'Viable',q:'Vendor/self-reported',ev:'Third-party scrapes: the median paid Skool group charges about $27–33 a month, with median estimated revenue around $1.2k a month. Skool publishes no official numbers.',src:['sk1','sk2'],x:'Least automated idea here: members expect replies and live calls.',go:'Bundle it with a newsletter or course; never launch a community cold.',ex:''},
+{n:'B2B micro-SaaS',c:'Software & AI',w:'Small subscription software that solves one painful workflow for a specific type of business.',t:[200,3000],cap:600000,cost:'$100–2k',cn:500,ttm:4,h:15,a:4,s:5,f:5,k:3,r:2,sk:['dev','design','growth'],v:'Strong',q:'Vendor/self-reported',ev:'Across 3,787 revenue-making indie SaaS, median revenue is $145 a month and the mean $4,298 (self-reported). Profitable micro-SaaS reportedly sits near $4.2k MRR at 64–76% margins. Top-quartile SaaS sells for about 6x annual profit on Flippa.',src:['big','fm','flm'],x:'Distribution, not code, kills most of them. Validate with pre-sales first.',go:'Interview 15 people in an industry you know; build only after 5 pre-pay.',ex:'The most sellable asset type here.'},
+{n:'Chrome extension with a paid tier',c:'Software & AI',w:'Browser extension that speeds up a workflow inside a tool people use all day.',t:[100,2000],cap:250000,cost:'$0–300',cn:100,ttm:3,h:10,a:5,s:4,f:5,k:4,r:3,sk:['dev'],v:'Viable',q:'Vendor/self-reported',ev:'Freemium extensions convert roughly 2–5% (vendor estimate). One developer with 38 extensions reported $31 MRR; ExtensionPay says its developers have made $25k+ in total. Business workflow tools do best.',src:['chr','exp'],x:'Copycats and Chrome Web Store policy changes.',go:'Build for a tool your users live in (CRM, LinkedIn, Gmail) with a paid tier from day one.',ex:'Sellable with recurring revenue.'},
+{n:'Shopify app',c:'Software & AI',w:'App that solves a merchant problem, sold on the Shopify App Store.',t:[300,4000],cap:700000,cost:'$19 + hosting',cn:200,ttm:4,h:15,a:4,s:5,f:5,k:4,r:3,sk:['dev','growth'],v:'Strong',q:'Platform data',ev:'Shopify paid partners $1.3B in 2025. Developers keep 100% of their first $1M of app revenue (counted from 2025), then pay a 15% share.',src:['shp2','shp'],x:'Ranking depends on reviews, and merchants expect fast support.',go:'Read the 1-star reviews of top apps in one category and build the fix.',ex:'Strong resale demand.'},
+{n:'WordPress plugin with upgrades',c:'Software & AI',w:'Free plugin on WordPress.org with paid pro features or add-ons.',t:[200,2000],cap:400000,cost:'$0–500',cn:200,ttm:4,h:12,a:4,s:4,f:5,k:4,r:2,sk:['dev'],v:'Viable',q:'Estimate',ev:'WordPress.org gives free distribution to a CMS behind roughly 4 in 10 websites, and platforms such as Freemius handle licensing and upsells. No independent revenue median found.',src:['fm'],x:'Support load and slower WordPress growth.',go:'Find a popular free plugin with angry reviews and build the paid fix.',ex:'Sellable.'},
+{n:'Figma plugin',c:'Software & AI',w:'Paid plugin that automates a tedious design task inside Figma.',t:[50,1000],cap:100000,cost:'$0',cn:0,ttm:3,h:8,a:5,s:4,f:5,k:3,r:3,sk:['dev','design'],v:'Viable',q:'Estimate',ev:'No dataset found. Figma Community supports paid resources; the market is small but designers pay for real time-savers.',src:[],x:'Figma ships native features that can erase a plugin overnight.',go:'Automate a design-ops task you do every week.',ex:''},
+{n:'Subscription mobile utility app',c:'Software & AI',w:'Small iOS/Android app with a subscription paywall (scanner, tracker, converter).',t:[50,1500],cap:500000,cost:'$100–1k',cn:500,ttm:4,h:15,a:4,s:5,f:5,k:5,r:3,sk:['dev','design','growth'],v:'Tough',q:'Platform data',ev:'RevenueCat 2025: the median app earns under $50 a month a year after launch; the top 5% make $8,880+. App Store releases jumped 24% to 557k in 2025 as AI coding tools spread, while downloads grew only 2–3%.',src:['rct','rc','af'],x:'Flooded by vibe-coded apps; paid acquisition decides the winners.',go:'Pick a utility with search demand and test a paywall in week one.',ex:'Sellable if profitable.'},
+{n:'Single-purpose AI web tool',c:'Software & AI',w:'A focused AI tool for one job, sold on credits or a subscription.',t:[100,3000],cap:400000,cost:'$100–1k',cn:500,ttm:2,h:12,a:5,s:5,f:5,k:5,r:4,sk:['dev','growth'],v:'Viable',q:'Platform data',ev:'RevenueCat: apps with an AI component reach a median revenue per install of $0.63 after 60 days, double the $0.31 overall. Model API costs scale with use, so pricing has to cover them.',src:['rc'],x:'General assistants can absorb your feature for free; anchor on proprietary data or integrations.',go:'Wrap one workflow with a clear before and after (e.g. tender summaries) and sell credits.',ex:''},
+{n:'Apify actors and data APIs',c:'Software & AI',w:'Publish scrapers, automations and data APIs on the Apify Store; users pay per run or per result.',t:[100,2000],cap:150000,cost:'$0',cn:0,ttm:2,h:10,a:5,s:4,f:5,k:3,r:3,sk:['dev','research'],v:'Strong',q:'Platform data',ev:'Apify says it paid $563k to community developers in September 2025 alone (6x the year before) and $4M+ all-time. Developers keep 80%; top creators exceed $10k MRR (company claims).',src:['ap','ap2'],x:'Scrapers break when sites change; stay within site terms and data-protection law.',go:'Find data people in your field collect by hand and publish one robust actor.',ex:''},
+{n:'Paid MCP server for AI agents',c:'Software & AI',w:'A paid tool or data connector that Claude, ChatGPT or Cursor agents call through the Model Context Protocol.',t:[0,500],cap:100000,cost:'$0',cn:0,ttm:3,h:8,a:5,s:4,f:5,k:3,r:4,sk:['dev'],v:'Tough',q:'Vendor/self-reported',ev:'Developer reports say about 95% of MCP servers earn nothing; paid ones charge $15–149 a month. Marketplaces such as Apify and MCPize pay out 80–95%.',src:['mcp','mcp2'],x:'Very early; payment standards for agents are still forming.',go:'Ship an MCP server as free distribution for a paid API or SaaS.',ex:''},
+{n:'Code boilerplate or starter kit',c:'Software & AI',w:'A paid codebase that gives developers auth, billing and infrastructure ready-made.',t:[100,2000],cap:300000,cost:'$0',cn:0,ttm:2,h:10,a:5,s:4,f:4,k:5,r:4,sk:['dev','growth'],v:'Tough',q:'Vendor/self-reported',ev:'ShipFast, a Next.js boilerplate, passed $1.3M all-time, but a 2026 report (unverified) says its monthly revenue fell from about $126k (2024) to $25k (2025) as AI coding agents made starter kits less necessary.',src:['sf','sf2'],x:'Coding agents generate scaffolds for free; generic kits are fading.',go:'Only build domain-specific kits (marketplace, compliance, multi-tenant) with real edge cases solved.',ex:''},
+{n:'Automation workflow templates',c:'Software & AI',w:'Paid n8n or Make workflows that buyers import and run.',t:[50,1000],cap:60000,cost:'$0',cn:0,ttm:2,h:6,a:5,s:3,f:5,k:4,r:3,sk:['dev'],v:'Tough',q:'Vendor/self-reported',ev:'n8n lets creators sell paid templates after 3 approved free ones. Claims of $100–1k a month are unverified, and the n8n forum consensus is that setup services earn more than templates.',src:['n8','n8f'],x:'Buyers often want it done for them, not a file.',go:'Use free templates as lead magnets for a productized service (idea 45).',ex:''},
+{n:'HTML5 browser games',c:'Software & AI',w:'Small casual games published on CrazyGames, Poki and similar portals for an ad-revenue share.',t:[100,2000],cap:200000,cost:'$0–500',cn:100,ttm:4,h:15,a:5,s:4,f:5,k:4,r:3,sk:['dev','design'],v:'Viable',q:'Vendor/self-reported',ev:'CrazyGames’ 2026 jam terms gave developers 60% of ad revenue and 70% of in-game purchases; Poki negotiates per title. A good casual game typically clears $200–2,000 a month (guide estimate).',src:['cg','cg2'],x:'Hit-driven; most games earn little.',go:'Ship 5 small games in 3 months, then invest in the one with the best retention.',ex:''},
+{n:'Roblox experience',c:'Software & AI',w:'A game inside Roblox earning Robux from passes and items, cashed out through DevEx.',t:[0,1000],cap:1000000,cost:'$0',cn:0,ttm:4,h:15,a:4,s:5,f:5,k:5,r:3,sk:['dev','design'],v:'Tough',q:'Platform data',ev:'Roblox has 29,000+ creators in DevEx; the median received $1,440 for the year to June 2025, while the top 1,000 averaged about $1.1M. Developers earned over $1B by September 2025.',src:['rb','rb2'],x:'Lottery-like distribution; teams running live updates win.',go:'Join or partner with a team; solo hits are rare.',ex:'Games and groups do change hands.'},
+{n:'Telegram bot or mini app',c:'Software & AI',w:'A bot or mini app selling digital goods or premium features for Telegram Stars.',t:[50,1000],cap:100000,cost:'$0',cn:0,ttm:2,h:8,a:5,s:4,f:5,k:3,r:4,sk:['dev'],v:'Tough',q:'Estimate',ev:'Bots and mini apps sell digital goods for Stars, and Telegram says it takes practically no commission beyond payment fees. Payouts go through Toncoin. No public data on developer earnings.',src:['tg'],x:'Crypto cash-out and frequent policy shifts.',go:'Build a utility bot for a niche community you can already reach.',ex:''},
+{n:'Niche directory with paid listings',c:'Sites & data',w:'Searchable directory of vendors, tools or venues in one niche, earning from featured listings, paid submissions and ads.',t:[200,2500],cap:200000,cost:'$100–1k',cn:400,ttm:5,h:10,a:4,s:4,f:5,k:3,r:3,sk:['dev','research','growth'],v:'Strong',q:'Vendor/self-reported',ev:'Niche Pursuits profiled a builder whose directory sites earn $2,500+ a month (Aug 2025). Collecting and enriching listings can be automated with scrapers and AI.',src:['dir'],x:'Needs search traffic, and the first paid listings are the hardest sale.',go:'Pick a niche where buyers compare providers, scrape and enrich 500 listings, launch.',ex:'Sellable.'},
+{n:'Niche job board',c:'Sites & data',w:'Job board for one profession or industry, earning from paid and featured posts.',t:[100,2000],cap:250000,cost:'$50–500',cn:150,ttm:6,h:8,a:4,s:3,f:5,k:3,r:3,sk:['dev','growth'],v:'Viable',q:'Vendor/self-reported',ev:'An Indie Hackers founder passed $5k MRR on a remote-jobs board after 3 years, on about $6 a month of hosting. A new plumbing-jobs board sold $190 in a month. Niche posts fetch $300–600 (vendor estimate).',src:['jb'],x:'Two-sided cold start: you need both jobs and job seekers.',go:'Aggregate jobs automatically, build the email list, then sell featured posts.',ex:'Sellable.'},
+{n:'Free tools and calculator site',c:'Sites & data',w:'Free calculators, converters or generators earning from ads, affiliate links and a pro tier.',t:[100,2000],cap:300000,cost:'$0–500',cn:100,ttm:6,h:10,a:5,s:4,f:5,k:4,r:4,sk:['dev','growth'],v:'Viable',q:'Estimate',ev:'No dataset found. Interactive tools are harder for AI Overviews to replace than articles, but Google referrals to small publishers fell about 60% in two years (Chartbeat).',src:['cb'],x:'Ads need big traffic; add affiliate links or paid features.',go:'Find 20 tool searches in one niche and build the best version of each.',ex:'Sellable.'},
+{n:'Programmatic SEO site',c:'Sites & data',w:'Thousands of pages generated from a dataset (comparisons, city plus service, price pages).',t:[0,1500],cap:200000,cost:'$100–2k',cn:500,ttm:6,h:10,a:5,s:5,f:5,k:4,r:5,sk:['dev','research','growth'],v:'Tough',q:'Survey/press',ev:'Google’s spam policies target scaled, thin content, and Search referrals to publishers fell 34% from December 2024 to December 2025 (Chartbeat).',src:['cb'],x:'The highest platform risk here; it only works with unique data on every page.',go:'Start from a proprietary or hard-to-assemble dataset, not AI text.',ex:''},
+{n:'Affiliate review site',c:'Sites & data',w:'Product reviews and comparisons earning affiliate commissions from search traffic.',t:[0,1500],cap:250000,cost:'$200–3k',cn:800,ttm:9,h:12,a:3,s:4,f:5,k:5,r:5,sk:['writing','growth'],v:'Tough',q:'Survey/press',ev:'Affiliate specialists reported 20–50% revenue drops from AI Overviews in 2025, and Pew found clicks fall from 15% to 8% when an AI summary appears. Flippa saw content-site sales volume fall about a third in 2025.',src:['pg','pew','flp'],x:'Avoid as a new build unless you test products first-hand and have traffic beyond Google.',go:'If you do it, lead with original testing data and video.',ex:'Valuations are falling.'},
+{n:'Rank-and-rent local lead sites',c:'Sites & data',w:'Rank a local service site, then rent it or sell its leads to a local business.',t:[300,2000],cap:150000,cost:'$200–1k',cn:500,ttm:6,h:8,a:4,s:3,f:4,k:3,r:3,sk:['growth','dev'],v:'Viable',q:'Vendor/self-reported',ev:'2025 guides cite $500–3,000 a month per site or $20–100 per exclusive lead, and resale at 24–36x monthly rent (vendor sources).',src:['rr','rr2'],x:'You have to sell to local business owners; thin pages risk Google spam action.',go:'Pick an urgent, high-ticket service (e.g. emergency plumbing) in a mid-size city.',ex:'Sellable at 24–36x monthly rent (vendor claim).'},
+{n:'Curated datasets and data products',c:'Sites & data',w:'Clean, regularly updated niche datasets (prices, regulations, listings, benchmarks) sold by subscription or API.',t:[100,2000],cap:250000,cost:'$0–1k',cn:300,ttm:4,h:10,a:4,s:4,f:5,k:2,r:3,sk:['research','dev'],v:'Viable',q:'Estimate',ev:'No seller dataset found. Fits research and coding skills; sell through your own site, Apify or data marketplaces.',src:['ap'],x:'Copyright, licensing and GDPR; use lawful sources only.',go:'Find a dataset analysts in your sector rebuild by hand every quarter.',ex:'Sellable with subscribers.'},
+{n:'Productized automation service',c:'Sites & data',w:'Fixed-price, async automation setups (n8n, Make, AI agents) sold from a website, with no calls on camera.',t:[1000,6000],cap:300000,cost:'$0',cn:0,ttm:1,h:20,a:2,s:2,f:4,k:4,r:2,sk:['dev','growth'],v:'Strong',q:'Vendor/self-reported',ev:'n8n forum consensus: setup services earn more than templates. Blogs cite $50–500 per workflow (unverified). The fastest route to cash on this list.',src:['n8f'],x:'It’s a service: income stops when you stop. Use it to fund a product.',go:'Offer one package (e.g. lead-to-CRM automation for $750) to one industry.',ex:''},
+{n:'Print on demand',c:'Commerce & assets',w:'Designs on shirts, mugs and posters through Etsy, Amazon Merch and Printful, with no inventory.',t:[100,1500],cap:150000,cost:'$0–500',cn:200,ttm:3,h:10,a:4,s:3,f:5,k:5,r:4,sk:['design','growth'],v:'Tough',q:'Vendor/self-reported',ev:'Amazon Merch moved to tiered royalties on 1 June 2026: organic-only sellers see roughly half the royalty, sellers driving outside traffic up to about 2x (seller-services blog). A Zazzle seller reported a $3.68 average royalty per sale versus $5.91 on Etsy (April 2025).',src:['mer','zz'],x:'Royalty cuts and trademark takedowns.',go:'Design for a community you can reach directly (clubs, professions).',ex:''},
+{n:'Amazon FBA private label',c:'Commerce & assets',w:'Your own branded product, stocked and shipped by Amazon.',t:[1000,5000],cap:1000000,cost:'$5k–25k',cn:10000,ttm:6,h:15,a:3,s:5,f:5,k:5,r:3,sk:['growth','research'],v:'Viable',q:'Survey/press',ev:'Jungle Scout surveyed about 1,500 sellers in January 2025; secondary summaries cite average small-seller sales of about $11.7k a month at about 21% net margin (not confirmed against the gated report).',src:['js'],x:'Cash tied up in inventory, rising fees and listing hijacks.',go:'Validate with a small first order and budget for 3 months of ads.',ex:'Brands sell to aggregators.'},
+{n:'Dropshipping store',c:'Commerce & assets',w:'Online store selling supplier products, driven by paid ads.',t:[0,1000],cap:300000,cost:'$1k–5k',cn:2500,ttm:2,h:15,a:3,s:4,f:5,k:5,r:4,sk:['growth'],v:'Tough',q:'Vendor/self-reported',ev:'Only about 1–5% of stores consistently net a profit after all costs (TrueProfit); optimistic estimates say 10–20%. Net margins run 10–20% for experienced sellers and under 10% for beginners.',src:['tp','sh'],x:'Ad costs, shipping times and chargebacks.',go:'If you try it, sell into a niche you understand with a branded supplier.',ex:''},
+{n:'Buy a small online business',c:'Commerce & assets',w:'Buy a small profitable SaaS, newsletter or site and improve it with automation.',t:[1000,5000],cap:500000,cost:'$10k–100k',cn:30000,ttm:1,h:10,a:3,s:4,f:5,k:3,r:3,sk:['research','growth','dev'],v:'Viable',q:'Platform data',ev:'Flippa: deals of $10–100k trade around 1.7x annual profit and $1M+ deals around 2.4x; top-quartile SaaS nears 6x. Content sites fell out of favour after AI Overviews.',src:['flm','flp'],x:'Due diligence: traffic source, churn, owner dependency and inflated numbers.',go:'Review 50 listings before buying one; stick to SaaS or newsletters you understand.',ex:'You can resell after improving it.'},
+{n:'Domain flipping',c:'Commerce & assets',w:'Buy brandable domains cheaply and resell them on aftermarkets.',t:[0,1000],cap:100000,cost:'$500–5k',cn:2000,ttm:6,h:4,a:4,s:3,f:5,k:4,r:4,sk:['research'],v:'Tough',q:'Platform data',ev:'Sedo’s average aftermarket sale was about $2,750 in 2025, but most names never sell and renewals cost money every year. Parking income collapsed after Google ended AdSense for Domains in 2025.',src:['sidn','dnw'],x:'Capital locked in renewals for years.',go:'Only buy short, brandable names in a niche you follow, and cap the portfolio.',ex:'The domains are the asset.'}
+];
+const F=[
+{n:'ChatGPT apps and GPT Store payouts',t:'As of early 2026, ChatGPT apps could not sell digital goods or subscriptions, and the GPT Store revenue share never became a broad programme. Use them only as free distribution.',src:['oai','vb']},
+{n:'Bandwidth-sharing apps',t:'Multi-month tests show about $2–10 a month per household; they also use your data cap and your IP’s reputation.',src:['hg']},
+{n:'Domain parking',t:'Google ended AdSense for Domains in 2025: Team Internet’s search revenue fell 63% and the parking platform Bodis shut down in January 2026.',src:['dnw']},
+{n:'Mass-uploaded AI music',t:'Spotify removed 75M+ spammy tracks in a year and added a spam filter that stops recommending mass uploads (September 2025).',src:['sp']},
+{n:'Mass-produced AI video channels',t:'Since 15 July 2025, YouTube demonetizes repetitive, mass-produced content; channels can be removed from the Partner Programme.',src:['ytp']},
+{n:'Medium Partner Program',t:'Writers report tens of dollars a month; Medium publishes no per-read rate, and many saw steep drops in 2025.',src:['med','med2']}
+];
+D.forEach((d,i)=>d.id=i+1);
+const $=s=>document.querySelector(s);
+const DEF={sk:['dev','design','research'],b:5000,h:10,r:2,g:'bal'};
+let P={...DEF,sk:[...DEF.sk]};
+try{const s=JSON.parse(localStorage.getItem('fi-profile-v1'));if(s&&Array.isArray(s.sk))P={...P,...s}}catch(e){}
+let SL=new Set();
+try{SL=new Set(JSON.parse(localStorage.getItem('fi-short-v1'))||[])}catch(e){}
+const save=()=>{try{localStorage.setItem('fi-profile-v1',JSON.stringify(P));localStorage.setItem('fi-short-v1',JSON.stringify([...SL]))}catch(e){}};
+const fmt=n=>n>=1e6?'$'+(n/1e6).toFixed(n%1e6?1:0)+'M':n>=1000?'$'+(n%1000?(n/1000).toFixed(1):n/1000)+'k':'$'+n;
+const typ=d=>fmt(d.t[0])+'–'+fmt(d.t[1])+'/mo';
+const fit=d=>{
+  const m=d.sk.filter(s=>P.sk.includes(s)).length/d.sk.length;
+  let sc=30*m+15*(d.a+d.s+d.f)/15;
+  sc+=d.cn<=P.b?15:d.cn<=P.b*3?6:0;
+  sc+=d.h<=P.h?10:10*P.h/d.h;
+  const rk=(d.r+d.k)/2,al=[0,2.5,3.5,5][P.r];
+  sc+=rk<=al?15:Math.max(0,15-(rk-al)*8);
+  const cash=15*Math.max(0,(10-d.ttm)/9),asset=15*Math.min(1,Math.max(0,(Math.log10(Math.max(d.cap,1))-4)/2));
+  sc+=P.g==='cash'?cash:P.g==='asset'?asset:(cash+asset)/2;
+  return Math.round(sc*{Strong:1,Viable:.9,Tough:.75}[d.v]*{'Platform data':1,'Survey/press':1,'Vendor/self-reported':.95,'Estimate':.9}[d.q]);
+};
+const links=keys=>keys.map(k=>S[k]?`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`:'').join(' ');
+const meter=(l,v,bad)=>`<div class="m" role="img" aria-label="${l} ${v} of 5"><span>${l}</span><i class="d${bad?' bad':''}">${[1,2,3,4,5].map(i=>`<b class="${i<=v?'on':''}"></b>`).join('')}</i></div>`;
+const cats=[...new Set(D.map(d=>d.c))];
+$('#cat').insertAdjacentHTML('beforeend',cats.map(c=>`<option>${c}</option>`).join(''));
+const chips=()=>{$('#skills').innerHTML=Object.entries(SK).map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${P.sk.includes(k)}">${l}</button>`).join('')};
+const syncForm=()=>{$('#budget').value=String(P.b);$('#hours').value=String(P.h);$('#risk').value=String(P.r);$('#goal').value=P.g;chips()};
+const card=d=>`<article class="card" id="i${d.id}">
+<header><span class="num">${d.id}</span><h3>${d.n}</h3><button type="button" class="save" data-id="${d.id}" aria-pressed="${SL.has(d.id)}" aria-label="Shortlist ${d.n}">${SL.has(d.id)?'Saved':'Save'}</button></header>
+<p class="meta"><span class="v v-${d.v}">${d.v}</span><span>${d.c}</span><span>Fit <b>${d.fit}</b></span><span>${d.q}</span></p>
+<p>${d.w}</p>
+<dl class="nums"><div><dt>Typical month 12</dt><dd>${typ(d)}</dd></div><div><dt>Realistic year cap</dt><dd>${fmt(d.cap)}/yr</dd></div><div><dt>Start cost</dt><dd>${d.cost}</dd></div><div><dt>First revenue</dt><dd>~${d.ttm} mo · ${d.h} h/wk</dd></div></dl>
+<div class="meters">${meter('Automation',d.a)}${meter('Scale',d.s)}${meter('Faceless',d.f)}${meter('Competition',d.k,1)}${meter('Platform/AI risk',d.r,1)}</div>
+<p><b>Checked:</b> ${d.ev}</p>
+${d.src.length?`<p class="src">${links(d.src)}</p>`:''}
+<p class="x"><b>Watch out:</b> ${d.x}</p>
+<p><b>First step:</b> ${d.go}</p>
+${d.ex?`<p><b>Exit:</b> ${d.ex}</p>`:''}
+</article>`;
+const render=()=>{
+  D.forEach(d=>d.fit=fit(d));
+  const byFit=[...D].sort((a,b)=>b.fit-a.fit||b.cap-a.cap);
+  $('#bars').innerHTML=byFit.slice(0,10).map(d=>`<li><a href="#i${d.id}">${d.n}</a><small><span class="sc">${d.fit}</span> · ${typ(d)}</small><span class="bar"><i style="width:${d.fit}%"></i></span></li>`).join('');
+  const bl={500:'under $500',5000:'up to $5k',25000:'up to $25k',100000:'$25k+'}[P.b];
+  $('#psum').textContent='Ranked for: '+(P.sk.length?P.sk.map(k=>SK[k]).join(', '):'no skills selected')+' · '+bl+' · '+(P.h>=40?'full time':'~'+P.h+' h/week')+' · '+['','low','medium','high'][P.r]+' risk · '+{cash:'cash soon',bal:'balanced',asset:'big asset'}[P.g];
+  const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value,v=$('#ver').value,o=$('#only').checked,s=$('#sort').value;
+  const mid=d=>(d.t[0]+d.t[1])/2;
+  const sorters={fit:(a,b)=>b.fit-a.fit,typ:(a,b)=>mid(b)-mid(a),cap:(a,b)=>b.cap-a.cap,ttm:(a,b)=>a.ttm-b.ttm||b.fit-a.fit,cost:(a,b)=>a.cn-b.cn||b.fit-a.fit,auto:(a,b)=>b.a-a.a||b.fit-a.fit};
+  const L=D.filter(d=>(!c||d.c===c)&&(!v||d.v===v)&&(!o||SL.has(d.id))&&(!q||(d.n+' '+d.w+' '+d.c+' '+d.ev).toLowerCase().includes(q))).sort(sorters[s]);
+  $('#cards').innerHTML=L.length?L.map(card).join(''):'<p class="empty">No ideas match. Clear the search or filters.</p>';
+  $('#count').textContent='Showing '+L.length+' of '+D.length+(SL.size?' · '+SL.size+' shortlisted':'');
+};
+$('#skills').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;P.sk=P.sk.includes(k)?P.sk.filter(x=>x!==k):[...P.sk,k];b.setAttribute('aria-pressed',P.sk.includes(k));save();render()});
+[['budget','b'],['hours','h'],['risk','r']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{P[k]=+e.target.value;save();render()}));
+$('#goal').addEventListener('change',e=>{P.g=e.target.value;save();render()});
+$('#reset').addEventListener('click',()=>{P={...DEF,sk:[...DEF.sk]};save();syncForm();render()});
+['q','cat','ver','sort','only'].forEach(id=>$('#'+id).addEventListener(id==='q'?'input':'change',render));
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.save');if(!b)return;const id=+b.dataset.id;SL.has(id)?SL.delete(id):SL.add(id);save();if($('#only').checked){render();return}b.setAttribute('aria-pressed',SL.has(id));b.textContent=SL.has(id)?'Saved':'Save';$('#count').textContent=$('#count').textContent.replace(/ · \d+ shortlisted$/,'')+(SL.size?' · '+SL.size+' shortlisted':'')});
+$('#prof').addEventListener('submit',e=>e.preventDefault());
+$('#fails').innerHTML=F.map(f=>`<div><h3>${f.n}</h3><p>${f.t}</p><p class="src">${links(f.src)}</p></div>`).join('');
+const used=[...new Set([...D.flatMap(d=>d.src),...F.flatMap(f=>f.src),'rct','big','gum','wwm'])].filter(k=>S[k]);
+$('#srcs').innerHTML=used.map(k=>`<li><a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a></li>`).join('');
+syncForm();render();
+}
+</script>
+</body>
+</html>
