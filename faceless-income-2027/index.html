@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faceless income map 2027</title>
+<meta name="claude:search" content="An interactive guide to faceless, AI-assisted online income models for 2027. Answer a seven-question quiz to rank fifteen models by fit, compare researched payout data and policy changes, model revenue with sliders, and get a stacked business plan with a 90-day checklist. Styled like an annual report in white, black and vermilion. Also a side-hustle finder, creator economy playbook or business model comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#0b0b0b,#f3ece8);--mute:light-dark(#4f4f4f,#bcaea7);--line:light-dark(#dcdcdc,#36261f);--soft:light-dark(#f4f4f4,#1b130f);--acc:#ff4a1c;--field:light-dark(#ff4a1c,#2a120a);--fink:light-dark(#0b0b0b,#ffe7de);--fbar:light-dark(#0b0b0b,#ff4a1c);--ftrack:light-dark(rgba(0,0,0,.16),rgba(255,74,28,.2));--deep:light-dark(#0b0b0b,#1d1410);--dink:#f6f1ee;--h:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5vw,52px)}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:24px;font-weight:700}
+h4{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;max-width:62ch;margin-top:14px}
+.small{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;border-radius:4px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+
+/* top bar */
+.top{background:var(--bg);border-bottom:1.5px solid var(--ink);z-index:5}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.brand{font-family:var(--h);font-weight:800;font-size:22px;white-space:nowrap;text-decoration:none;flex:none}
+@media(max-width:640px){.top .wrap{flex-wrap:wrap;gap:0;padding-bottom:2px}.nav{margin-left:-10px;width:calc(100% + 10px)}}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 10px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;border-radius:4px}
+.nav a:hover{background:var(--soft)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);border-bottom:1.5px solid var(--ink)}
+.hero .q{padding:clamp(28px,4vw,56px) clamp(16px,4vw,48px) 32px max(5vw,16px)}
+.hero .field{background:var(--field);color:var(--fink);padding:clamp(28px,4vw,56px) max(5vw,16px) 32px clamp(16px,4vw,48px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .q,.hero .field{padding-inline:max(5vw,16px)}}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:4px;font-size:15px;font-weight:500;background:var(--bg)}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 14px}
+.qhead p{margin:0}
+.field h2{font-size:clamp(30px,3.4vw,40px)}
+#rank{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+#rank a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-decoration:none}
+#rank .rn{font-weight:700;font-size:18px}
+#rank .rp{font-family:var(--h);font-weight:800;font-size:30px;line-height:1}
+.rb{height:10px;background:var(--ftrack);margin-top:6px}
+.rb i{display:block;height:100%;background:var(--fbar)}
+#rank .rw{font-size:14px;margin:6px 0 0}
+#stackline{margin-top:24px;padding-top:16px;border-top:1.5px solid currentColor;font-size:17px}
+
+/* findings */
+.deep{background:var(--deep);color:var(--dink)}
+.deep .small{color:#c9bfba}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.vrow{margin-bottom:18px}
+.vrow .vt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.vrow .vt b{font-family:var(--h);font-size:24px;font-weight:800}
+.rng{position:relative;height:26px;background:rgba(255,255,255,.1);margin:6px 0 4px}
+.rng span{position:absolute;top:0;bottom:0;left:0;background:var(--acc);min-width:3px}
+.rng span+span{opacity:.45}
+.figs{display:grid;gap:18px}
+.fig b{display:block;font-family:var(--h);font-weight:800;font-size:clamp(44px,5vw,60px);line-height:1;color:var(--acc)}
+.fig p{margin:6px 0 0}
+
+/* models */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);border-radius:4px;font-weight:500;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{min-height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{border:1.5px solid var(--line);padding:20px;background:var(--bg);display:flex;flex-direction:column}
+.card:target{border-color:var(--acc)}
+.ch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.fit{font-family:var(--h);font-weight:800;font-size:34px;line-height:1;color:var(--acc);text-align:right}
+.fit small{display:block;font-family:"Instrument Sans",sans-serif;font-size:13px;font-weight:500;color:var(--mute)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.v{font-size:13px;font-weight:700;padding:3px 9px;border:1.5px solid var(--ink);border-radius:3px}
+.v.Build{background:var(--ink);color:var(--bg)}
+.v.Watch{border-color:var(--acc);color:var(--ink)}
+.cat{font-size:13px;color:var(--mute);padding:4px 0}
+dl.m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:6px 0 14px;font-size:14px;align-items:center}
+dl.m dt{color:var(--mute)}
+dl.m dd{margin:0;display:flex;gap:3px}
+dl.m i{width:22px;height:9px;background:var(--line)}
+dl.m i.on{background:var(--ink)}
+dl.m dd.r i.on{background:var(--acc)}
+.fact{font-weight:600;border-top:1.5px solid var(--line);padding-top:12px}
+details{margin-top:auto}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details p{font-size:15px}
+.src{font-size:14px;color:var(--mute)}
+.src a{color:var(--ink)}
+
+/* calculator */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:20px;border:1.5px solid var(--ink)}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cin{padding:clamp(18px,3vw,32px)}
+.cout{background:var(--field);color:var(--fink);padding:clamp(18px,3vw,32px)}
+.rg{margin-bottom:16px}
+.rg label{display:flex;justify-content:space-between;gap:10px;font-weight:500;font-size:15px}
+.rg output{font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.big{font-family:var(--h);font-weight:800;font-size:clamp(48px,6vw,72px);line-height:1}
+.bars{display:flex;align-items:flex-end;gap:4px;height:180px;margin:22px 0 6px;border-bottom:1.5px solid currentColor}
+.bars div{flex:1;background:var(--fbar);min-height:1px}
+.bl{display:flex;gap:4px;font-size:13px}
+.bl span{flex:1;text-align:center}
+
+/* stack */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:24px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:20px;border:1.5px solid var(--ink);margin:-0.75px;position:relative;background:var(--bg)}
+.step .ln{font-size:14px;color:var(--mute);font-weight:600}
+.step h3{margin:8px 0 6px}
+.step .sf{font-family:var(--h);font-weight:800;font-size:28px;color:var(--acc)}
+.step:first-child{background:var(--ink);color:var(--bg)}
+.step:first-child .ln{color:inherit;opacity:.8}
+
+/* plan */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.ph{border-top:4px solid var(--ink);padding-top:12px}
+.ph h3{font-size:26px}
+.ph ul{list-style:none;padding:0;margin:12px 0 0}
+.ph li label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.ph input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.ph input:checked+span{text-decoration:line-through;color:var(--mute)}
+
+/* avoid */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0;margin-top:22px;border-top:1.5px solid var(--ink)}
+.av{padding:18px 18px 18px 0;border-bottom:1.5px solid var(--line)}
+.av h3{font-size:22px;margin-bottom:6px}
+.av p{font-size:15px}
+
+/* sources */
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.sgrid ul{padding-left:18px;margin:8px 0 0}
+.sgrid li{margin-bottom:8px;font-size:15px}
+footer{border-top:1.5px solid var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#fit">Faceless income map 2027</a>
+    <nav class="nav scroll" aria-label="Sections">
+      <a href="#fit">Fit finder</a><a href="#findings">Findings</a><a href="#models">Models</a><a href="#calc">Calculator</a><a href="#stack">Your stack</a><a href="#plan">90-day plan</a><a href="#avoid">Avoid</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="fit">
+  <div class="q">
+    <h1>Faceless income map 2027</h1>
+    <p class="lede">The research says it plainly: platform payouts are the bait, owned audiences and products are the business. The models that scale in 2027 use AI to make content cheaply, turn views into a list or community you own, and sell something you price yourself. No consulting, no agencies, no client work.</p>
+    <div class="qhead">
+      <p class="small">Example answers are loaded. Change them to yours and the ranking updates live.</p>
+      <button class="btn ghost" type="button" id="reset">Reset to example</button>
+    </div>
+    <form id="quiz">
+      <fieldset><legend>Starting cash you can risk</legend><div class="seg">
+        <label><input type="radio" name="budget" value="0" id="q-b0"><span>Under $500</span></label>
+        <label><input type="radio" name="budget" value="1" id="q-b1"><span>$500–5k</span></label>
+        <label><input type="radio" name="budget" value="2" id="q-b2"><span>$5k–25k</span></label>
+        <label><input type="radio" name="budget" value="3" id="q-b3"><span>$25k+</span></label>
+      </div></fieldset>
+      <fieldset><legend>Hours per week</legend><div class="seg">
+        <label><input type="radio" name="hours" value="0" id="q-h0"><span>Under 10</span></label>
+        <label><input type="radio" name="hours" value="1" id="q-h1"><span>10–20</span></label>
+        <label><input type="radio" name="hours" value="2" id="q-h2"><span>20–40</span></label>
+        <label><input type="radio" name="hours" value="3" id="q-h3"><span>40+</span></label>
+      </div></fieldset>
+      <fieldset><legend>Skills you have, or will learn fast</legend><div class="seg">
+        <label><input type="checkbox" name="skills" value="write" id="q-s-write"><span>Writing and scripts</span></label>
+        <label><input type="checkbox" name="skills" value="edit" id="q-s-edit"><span>Video editing</span></label>
+        <label><input type="checkbox" name="skills" value="design" id="q-s-design"><span>Design</span></label>
+        <label><input type="checkbox" name="skills" value="code" id="q-s-code"><span>Code or no-code</span></label>
+        <label><input type="checkbox" name="skills" value="ads" id="q-s-ads"><span>Paid ads and numbers</span></label>
+        <label><input type="checkbox" name="skills" value="teach" id="q-s-teach"><span>Deep knowledge of a topic</span></label>
+      </div></fieldset>
+      <fieldset><legend>What matters more</legend><div class="seg">
+        <label><input type="radio" name="goal" value="fast" id="q-g-fast"><span>Cash in weeks</span></label>
+        <label><input type="radio" name="goal" value="bal" id="q-g-bal"><span>A balance</span></label>
+        <label><input type="radio" name="goal" value="asset" id="q-g-asset"><span>Biggest asset</span></label>
+      </div></fieldset>
+      <fieldset><legend>Tolerance for platform and policy risk</legend><div class="seg">
+        <label><input type="radio" name="risk" value="low" id="q-r-low"><span>Low</span></label>
+        <label><input type="radio" name="risk" value="med" id="q-r-med"><span>Medium</span></label>
+        <label><input type="radio" name="risk" value="high" id="q-r-high"><span>High</span></label>
+      </div></fieldset>
+      <fieldset><legend>Your voice</legend><div class="seg">
+        <label><input type="radio" name="voice" value="ai" id="q-v-ai"><span>AI voice only</span></label>
+        <label><input type="radio" name="voice" value="own" id="q-v-own"><span>My voice, no face</span></label>
+        <label><input type="radio" name="voice" value="none" id="q-v-none"><span>No audio at all</span></label>
+      </div></fieldset>
+      <fieldset><legend>Can you create in a second language?</legend><div class="seg">
+        <label><input type="radio" name="lang" value="yes" id="q-l-yes"><span>Yes</span></label>
+        <label><input type="radio" name="lang" value="no" id="q-l-no"><span>No</span></label>
+      </div></fieldset>
+    </form>
+  </div>
+  <div class="field" aria-live="polite">
+    <h2>Ranked for your answers</h2>
+    <ol id="rank"></ol>
+    <p id="stackline"></p>
+  </div>
+</section>
+
+<section class="band deep" id="findings">
+  <div class="wrap">
+    <h2>One million views pays about $50, or up to $20,000</h2>
+    <p class="lede">Format decides the money. Short-form views are cheap to get and nearly worthless alone; the same audience pays far more on long-form, in a paid clip campaign or, best, inside something you own.</p>
+    <div class="fgrid">
+      <div>
+        <div class="vrow"><div class="vt"><span>YouTube Shorts</span><b>$30–70</b></div><div class="rng"><span style="width:.35%"></span><span style="width:.15%"></span></div><p class="small">About $0.03–0.07 per 1,000 views (third-party RPM data)</p></div>
+        <div class="vrow"><div class="vt"><span>TikTok Creator Rewards</span><b>$400–1,000</b></div><div class="rng"><span style="width:5%"></span><span style="width:2%"></span></div><p class="small">Third-party estimates; qualified views on 1-minute-plus videos, selected countries only</p></div>
+        <div class="vrow"><div class="vt"><span>Paid clipping campaign</span><b>$1,090–1,300</b></div><div class="rng"><span style="width:6.5%"></span><span style="width:5.45%"></span></div><p class="small">Late-2026 median campaign rates, before a 7–10% platform fee</p></div>
+        <div class="vrow"><div class="vt"><span>YouTube long-form, finance niche</span><b>$8,000–20,000</b></div><div class="rng"><span style="width:100%"></span><span style="width:40%"></span></div><p class="small">Typical RPM ranges reported for finance; a million long-form views is far harder to win</p></div>
+      </div>
+      <div class="figs">
+        <div class="fig"><b>$3B</b><p>Facebook paid creators nearly $3 billion in 2025, up 35%, with 60% going to Reels. It's still paying creators to come over in 2026. <a href="https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/">Meta</a></p></div>
+        <div class="fig"><b>17%</b><p>of new subscription apps reached $1,000 a month in 2025, while AI tools multiplied launches about 7x since 2022. Building got easy; distribution is the edge. <a href="https://www.revenuecat.com/state-of-subscription-apps">RevenueCat</a></p></div>
+        <div class="fig"><b>A third</b><p>less Google search traffic reached publishers over a year, according to Chartbeat data. Lists and communities you own are worth more every quarter. <a href="https://pressgazette.co.uk/publishers/search-isnt-dead-its-fragmenting-how-to-manage-google-traffic-decline/">Press Gazette</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="models">
+  <div class="wrap">
+    <h2>Fifteen models, scored for 2027</h2>
+    <p class="lede">Your list is all here: YouTube, Facebook and TikTok, AI UGC, Amazon, clipping and Skool. I added seven AI-era models. Consulting, agencies and done-for-you services are left out on purpose. Fit scores follow your answers above; open any card for the researched details and sources.</p>
+    <div class="tools">
+      <div class="chips" id="filters" role="group" aria-label="Filter models">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="content" aria-pressed="false">Content</button>
+        <button type="button" data-f="commerce" aria-pressed="false">Commerce</button>
+        <button type="button" data-f="audience" aria-pressed="false">Audience</button>
+        <button type="button" data-f="product" aria-pressed="false">Product</button>
+        <button type="button" data-f="watch" aria-pressed="false">Watch list</button>
+      </div>
+      <label class="small" for="sort">Sort by</label>
+      <select id="sort">
+        <option value="fit">Best fit for me</option>
+        <option value="ceil">Highest ceiling</option>
+        <option value="speed">Fastest to first dollar</option>
+        <option value="cost">Least cash needed</option>
+        <option value="risk">Lowest platform risk</option>
+      </select>
+    </div>
+    <div class="grid" id="cards"></div>
+    <p class="small" style="margin-top:16px">Verdicts: Build means it can be your main engine. Stack means it works best as a layer on another model. Watch means the money isn't proven yet or the policy risk is high.</p>
+  </div>
+</section>
+
+<section class="band" id="calc" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>What could it pay? Model it</h2>
+    <p class="lede">Rates and fees start at the researched figures, and volumes start at a modest example. Move them to your own numbers. Results are scenarios, not forecasts.</p>
+    <div class="chips scroll" id="ctabs" role="group" aria-label="Choose a model to calculate"></div>
+    <div class="cgrid">
+      <div class="cin" id="cin"></div>
+      <div class="cout">
+        <p style="margin:0;font-weight:600" id="ckind">Revenue per month by month 12</p>
+        <div class="big" id="cbig">$0</div>
+        <p style="margin:8px 0 0" id="ctotal"></p>
+        <div class="bars" id="cbars" aria-hidden="true"></div>
+        <div class="bl" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        <p class="small" style="color:inherit;margin-top:14px" id="cnote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stack">
+  <div class="wrap">
+    <h2>Scale by stacking four layers</h2>
+    <p class="lede">The big earners on this list rarely rely on one model. They stack an attention engine, an owned audience, a product they price, and a multiplier that adds reach without adding hours. This is the strongest stack for your answers:</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="plan" style="border-top:1.5px solid var(--line)">
+  <div class="wrap">
+    <h2 id="ptitle">Your 90-day plan</h2>
+    <div class="tools">
+      <label class="small" for="psel">Plan for</label>
+      <select id="psel"></select>
+      <button class="btn ghost" type="button" id="pcopy">Copy plan</button>
+      <span class="small" id="pmsg" aria-live="polite"></span>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="small" style="margin-top:16px">Ticks are saved in this browser only.</p>
+  </div>
+</section>
+
+<section class="band deep" id="avoid">
+  <div class="wrap">
+    <h2>Traps to skip in 2027</h2>
+    <p class="lede">These were popular "AI side hustles" in 2024–25. The platforms have since closed them, cut their pay, or flooded them.</p>
+    <div class="agrid" id="agrid" style="border-color:#f6f1ee"></div>
+  </div>
+</section>
+
+<section class="band" id="sources">
+  <div class="wrap">
+    <h2>Sources, and how sure to be</h2>
+    <p class="lede">Researched 14 December 2026. Platform pages and company announcements are the strongest evidence. Press reports come next. Many income figures come only from third-party blogs and vendors that sell tools to creators. Those are marked as estimates in the cards. Before you put money in, check the current terms on the platform itself.</p>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="small">Not financial advice. The figures are ranges reported by platforms, the press and analysts, and they change often. Most people who try these models earn little: one 2026 roundup of community survey data puts about half of active indie builders under $1,000 a month. Scores are a heuristic built from the research, not a promise.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const money=n=>(n<0?'−$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');
+
+const S={
+ 'yt-policy':['YouTube channel monetization policies (YouTube Help)','https://support.google.com/youtube/answer/1311392','p'],
+ 'yt-inauth':['YouTube inauthentic content policy explained (Miles Insights)','https://milesinsights.com/youtube-inauthentic-content-policy/','e'],
+ 'yt-inauth2':['YouTube AI demonetization 2026: real rules vs made-up ones (YTGrowth)','https://ytgrowth.io/blog/youtube-ai-policy','e'],
+ 'rpm1':['YouTube Shorts RPM vs long-form: 274-channel data (AIR Media-Tech)','https://air.io/en/air-data-findings/youtube-shorts-rpm-vs-long-form-how-much-do-shorts-earn-in-2026','e'],
+ 'rpm2':['YouTube Shorts vs long-form RPM 2026 (Fluxnote)','https://fluxnote.io/guides/youtube-shorts-vs-long-form-rpm','e'],
+ 'rpm3':['How YouTube Shorts revenue compares to long-form (Digiday)','https://digiday.com/media/how-youtube-shorts-revenue-compares-to-long-form-video-revenue-for-creators','n'],
+ 'fb-fast':['Creator Fast Track (Meta Newsroom, March 2026)','https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/','p'],
+ 'fb-tc':['Facebook launches a monetization program to attract creators (TechCrunch)','https://techcrunch.com/2026/03/18/facebook-launches-a-new-monetization-program-to-attract-popular-creators-from-tiktok-youtube/','n'],
+ 'tt-crp':['TikTok Creator Rewards: requirements, RPM, payouts (TT Calculator)','https://ttcalculator.net/learn/creator-rewards-program/','e'],
+ 'tt-jv':["What you should know about the US TikTok deal (TechCrunch)",'https://techcrunch.com/2025/12/30/heres-whats-you-should-know-about-the-us-tiktok-deal','n'],
+ 'tt-jv2':['TikTok seals deal for new US joint venture (RNZ, January 2026)','https://www.rnz.co.nz/news/world/584839/tiktok-seals-deal-for-new-us-joint-venture-to-avoid-american-ban','n'],
+ 'tt-ai':['About AI-generated content (TikTok Support)','https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content','p'],
+ 'yt-mla':['Multi-language audio (YouTube Official Blog)','https://blog.youtube/news-and-events/multi-language-audio/','p'],
+ 'yt-dub':['YouTube auto dubbing expands to 27 languages (PPC Land)','https://ppc.land/youtube-auto-dubbing-tops-6m-daily-viewers-expands-to-27-languages','n'],
+ 'yt-dub2':['YouTube can now translate your videos (Uppbeat)','https://uppbeat.io/blog/creator-news/youtube-auto-dubbing','e'],
+ 'clip1':['Clipping rates per 1,000 views, 2026 (ClippingPrograms)','https://clippingprograms.com/clipping/clipping-rates/','e'],
+ 'clip2':['Whop Content Rewards earnings, 2026 numbers (Autoclip)','https://autoclip.dev/blog/how-much-do-whop-content-rewards-clippers-make-2026','e'],
+ 'clip3':['Whop clipping: how to start and get paid (VideoCaptions)','https://www.videocaptions.ai/blog/whop-clipping','e'],
+ 'tts-help':['Affiliate commission rates for TikTok Shop Ads (TikTok Ads Help)','https://ads.tiktok.com/help/article/about-setting-different-affiliate-commission-rates-for-tiktok-shop-ads','p'],
+ 'tts-avg':['TikTok Shop affiliate commission rates, fees and payouts (Hamster Garage)','https://www.hamstergarage.com/article/tiktok-shop-affiliate-commission-rates-fees-payouts','e'],
+ 'emk':['AI reshapes TikTok Shop affiliate playbook (eMarketer)','https://www.emarketer.com/content/ai-reshapes-tiktok-shop-affiliate-playbook','n'],
+ 'ugc':['Synthetic UGC ads, AI actors and creative fatigue (Trends.vc)','https://trends.vc/synthetic-ugc-ads-ai-actors-managed-agencies-creative-fatigue/','e'],
+ 'fba27a':['Amazon sellers face average $0.19 FBA fee rise from 15 Jan 2027 (PPC Land)','https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/','n'],
+ 'fba27b':['Amazon 2027 FBA fee changes cost more than $0.19 a unit (My Amazon Guy)','https://myamazonguy.com/news/amazon-2027-fba-fee-changes/','e'],
+ 'fba26':['Amazon raises FBA, MCF and Buy with Prime fees for 2026 (Supply Chain Dive)','https://www.supplychaindive.com/news/amazon-fba-mcf-buy-with-prime-2026-fulfillment-increase/803113/','n'],
+ 'kdp-ai':['KDP content guidelines, including AI disclosure (Amazon KDP Help)','https://kdp.amazon.com/help/topic/G200672390','p'],
+ 'kdp-cap':['Amazon adds to KDP generative AI policy, caps daily uploads (Authors Guild)','https://authorsguild.org/news/amazon-adds-to-kdp-generative-ai-policy-caps-daily-self-publishing-uploads/','n'],
+ 'merch1':['Amazon Merch royalty changes, June 2026 (Merch Titans)','https://merchtitans.com/blog/amazon-merch-royalty-changes-june-2026','e'],
+ 'amz-rates':['Associates Program standard commission rates (Amazon)','https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ','p'],
+ 'amz-change':["Associates Operating Agreement: what's changed (Amazon)",'https://affiliate-program.amazon.co.uk/gp/associates/help/operating/compare','p'],
+ 'pin1':['Pinterest affiliate marketing (Shopify)','https://www.shopify.com/nz/blog/pinterest-affiliate-marketing','e'],
+ 'skool-price':['Skool pricing 2026: plans, fees and real costs (Elev8or)','https://www.elev8or.io/blog/community/skool-pricing','e'],
+ 'skool-price2':['Skool pricing analysis and fee calculator (Learning Revolution)','https://www.learningrevolution.net/skool-pricing/','e'],
+ 'skool-games':['Q4 2025 Games winners (Skool)','https://www.skool.com/explore-3828/q4-2025-games-winners-mastermind-more-skool-news','p'],
+ 'skool-60k':['Chatting with the Skool Games winner: $60k MRR (Skool community post)','https://www.skool.com/founders-guild/chatting-with-the-skool-games-winner-60k-mrr','e'],
+ 'skool-faq':['Skool Games leaderboard FAQ (Skool Help)','https://help.skool.com/article/182-skool-games-leaderboard-faq','p'],
+ 'bh1':['beehiiv doubles ad sales team (eMarketer)','https://www.emarketer.com/content/beehiiv-doubles-ad-sales-team-newsletter-monetization-heats-up','n'],
+ 'bh2':['beehiiv CEO Tyler Denk interview (Press Gazette)','https://pressgazette.co.uk/newsletters/beehiiv-ceo-tyler-denk-interview-substack-newsletters-platform/','n'],
+ 'bh3':['beehiiv company profile (Sacra)','https://sacra.com/c/beehiiv/','e'],
+ 'bh4':['beehiiv Ad Network','https://www.beehiiv.com/ad-network','p'],
+ 'ggl1':["Search isn't dead, it's fragmenting (Press Gazette)",'https://pressgazette.co.uk/publishers/search-isnt-dead-its-fragmenting-how-to-manage-google-traffic-decline/','n'],
+ 'ggl2':['Google search traffic to leading UK publishers set to halve by Q3 2027 (Press Gazette)','https://pressgazette.co.uk/comment-analysis/google-search-traffic-to-leading-uk-publishers-set-to-halve-by-q3-2027/','n'],
+ 'whop':['Whop company profile and revenue estimates (Sacra)','https://sacra.com/c/whop/','e'],
+ 'etsy1':['Etsy AI policy update (Digital Commerce 360, October 2026)','https://www.digitalcommerce360.com/2026/10/26/etsy-ai-policy/','n'],
+ 'etsy2':['Etsy bans AI-generated patterns (Value Added Resource)','https://www.valueaddedresource.net/etsy-bans-ai-patterns/','n'],
+ 'rc1':['State of Subscription Apps 2026 (RevenueCat)','https://www.revenuecat.com/state-of-subscription-apps','p'],
+ 'rc2':['New report on the subscription app market for 2026 (9to5Mac)','https://9to5mac.com/2026/03/04/new-report-looks-into-the-sustainability-of-the-subscription-app-market-for-2026/','n'],
+ 'stripe-solo':['Stripe data: $1M solopreneurs doubled (AI Weekly, secondhand)','https://aiweekly.co/alerts/stripe-data-1m-solopreneurs-doubled-10m-cohort-nearly-tripled','e'],
+ 'mean':['Indie hacker business statistics 2026 (Mean CEO)','https://blog.mean.ceo/indie-hacker-business-statistics/','e'],
+ 'yt-pod':['New YouTube Top Podcast lineups for advertisers (YouTube Official Blog)','https://blog.youtube/news-and-events/new-youtube-top-podcast-lineups-for-advertisers','p'],
+ 'n8n1':['Where can I sell my n8n workflow? (n8n Community)','https://community.n8n.io/t/where-can-i-sell-my-n8n-workflow-i-am-looking-for-marketplaces-not-the-creator-hub/212963','e'],
+ 'n8n2':['Do people actually pay for n8n templates? (n8n Community)','https://community.n8n.io/t/do-people-actually-pay-for-n8n-templates-or-only-for-someone-to-set-them-up/326627','e'],
+ 'oai1':['Introducing apps in ChatGPT and the Apps SDK (OpenAI)','https://openai.com/index/introducing-apps-in-chatgpt/','p'],
+ 'oai2':['Can ChatGPT apps make money yet? (Steal What Works)','https://stealwhatworks.com/blogs/news/chatgpt-apps-make-money-now','e'],
+ 'persona1':['How to monetize an AI influencer account (Picsart)','https://picsart.com/tutorials/how-to-monetize-an-ai-influencer-account-and-earn-revenue/','e'],
+ 'persona2':['How do AI influencers make money? (Creatorflow)','https://creatorflow.so/blog/how-ai-influencers-make-money/','e'],
+ 'dz1':['Deezer moves to demonetize AI-generated music streams (TechRepublic)','https://www.techrepublic.com/article/news-deezer-ai-music/','n'],
+ 'dz2':['AI-generated music floods streaming platforms (OECD AI Incidents)','https://oecd.ai/en/incidents/2026-07-19-43d3','n']
+};
+const KIND={p:'Platform and first-party data',n:'Press',e:'Estimates: blogs, vendors, analysts'};
+const SK={write:'writing',edit:'video editing',design:'design',code:'coding',ads:'paid ads',teach:'topic expertise'};
+const CAT={content:'Content',commerce:'Commerce',audience:'Audience',product:'Product'};
+const NEED=['under $500','$500–5k','$5k–25k','$25k+'];
+
+// s: ceiling, speed to first $, cash needed, AI leverage, platform risk (1–5)
+const M=[
+{id:'ytlong',name:'Faceless YouTube, long-form',cat:'content',v:'Build',s:[5,2,2,4,3],minH:1,skills:['write','edit','teach'],need:[],audio:'any',lang:1,calc:'yt',
+ line:'Researched, scripted explainers with AI-assisted voice and visuals, in a niche advertisers pay for.',
+ fact:'Finance long-form commonly earns $8–20+ per 1,000 views. YouTube demonetizes templated, mass-produced videos, not AI itself.',
+ pays:'AdSense (after 1,000 subscribers plus 4,000 watch hours in 12 months, or 10 million Shorts views in 90 days), sponsorships, affiliate links, then your own product.',
+ changed:'On July 15, 2025 YouTube renamed its “repetitious content” rule to “inauthentic content”, aimed at mass-produced and templated videos. Using AI to tell an original story you invented is listed as allowed. Third-party summaries report a 2026 update that also excludes AI personas posing as human experts on health, legal, finance or politics, though sources disagree on the date. Disclosing synthetic content does not by itself cut reach or monetization.',
+ scales:'A written research → script → voice → edit pipeline lets one editor-producer run 2–3 channels, and multi-language audio sells the same videos in new markets.',
+ risks:'Slow start, often 6–12 months to monetization. One policy review can demonetize a whole channel if the formats look templated.',
+ first:'Study 20 outlier videos in a niche with buyers, then publish 8 videos with a repeatable structure but original research.',
+ src:['yt-policy','yt-inauth','yt-inauth2','rpm1','rpm2'],
+ plan:[['Choose one niche with advertiser demand and list 50 ideas from outlier videos','Build the pipeline: research, AI-drafted script you rewrite, voice, visuals, edit','Publish 4 videos and measure click-through and 30-second retention'],['Publish 2 videos a week; rework any thumbnail under about 4% click-through','Add a free resource in descriptions to start an email list','Cut each video into 3 Shorts for discovery'],['Double down on the top 20% of topics and drop the rest','Join affiliate programs that match your best videos','Write a one-page SOP so an editor could take over production']]},
+{id:'short',name:'Short-form network: Shorts, TikTok, Reels',cat:'content',v:'Stack',s:[3,3,1,4,4],minH:1,labor:1,skills:['edit','write'],need:[],audio:'any',lang:1,calc:'short',
+ line:'One vertical video posted to four platforms. It is the cheapest attention on the internet, but weak as income on its own.',
+ fact:'Meta paid Facebook creators nearly $3B in 2025, 60% of it for Reels. YouTube Shorts pays a few cents per 1,000 views.',
+ pays:'TikTok Creator Rewards needs 10k followers, 100k views in 30 days and videos over 1 minute. Third-party estimates are about $0.40–1.00 per 1,000 qualified views, in selected countries. Facebook Content Monetization is invite or interest-based. YouTube Shorts pays a revenue share.',
+ changed:'Facebook Creator Fast Track (March 2026) guarantees $1,000 a month for 3 months to creators with 100k+ followers elsewhere, or $3,000 with 1M+. TikTok US moved to the TikTok USDS Joint Venture on January 22, 2026, which is retraining the recommendation algorithm on US data. TikTok labels realistic AI content and auto-detects C2PA metadata.',
+ scales:'Batch 30 clips a week from one script bank, cross-post to four platforms, and send every viewer to one owned asset.',
+ risks:'The platforms set payout rates and change them without notice. Reach swings week to week.',
+ first:'Run one niche account on all four platforms for 30 days with the same videos and see which one rewards you.',
+ src:['fb-fast','fb-tc','tt-crp','rpm1','rpm3','tt-jv','tt-ai'],
+ plan:[['Pick one niche and one repeatable format, such as 45–70 second explainers','Write 30 hooks with AI; make visuals in batches of 10','Post the same video to Shorts, TikTok, Reels and Facebook daily'],['Keep the 3 formats with the best 3-second hold and drop the rest','Push TikTok videos past 1 minute where it fits, to qualify for Creator Rewards','Add one call to action to a free resource that collects emails'],['Apply for Facebook monetization and any program you now qualify for','Train one editor from your SOP','Turn the best topic into a long-form video or a product']]},
+{id:'lang',name:'Second-language channel with AI dubbing',cat:'content',v:'Build',s:[4,3,1,5,2],minH:0,skills:['edit','write'],need:[],audio:'any',lang:2,calc:'yt',
+ line:'Take proven videos into Spanish, Portuguese, Hindi and more with AI dubbing and multi-language audio tracks.',
+ fact:'YouTube says creators who upload multi-language audio get over 25% of their watch time from other-language viewers. Jamie Oliver’s channel tripled its views.',
+ pays:'The same as the base channel (ads, sponsors, affiliate) in new markets. Ad rates per view are lower in most non-English markets, but there is far less competition.',
+ changed:'YouTube reports auto-dubbing in about 27 languages. Some creators reported fewer views after low-quality auto-dubs, so human-checked tracks win.',
+ scales:'Every new video ships in 3–5 languages for little extra cost. You can also run an English creator’s version on a revenue share, under a license, never as a re-upload.',
+ risks:'Re-uploading other people’s videos without a license counts as reused content: no monetization, and copyright strikes.',
+ first:'Add a reviewed second-language audio track to your 10 best videos and compare watch time after 30 days.',
+ src:['yt-mla','yt-dub','yt-dub2'],
+ plan:[['Choose 1–2 target languages where your niche has few strong channels','Pick 10 proven videos, or agree a written revenue share with a creator','Dub with AI, then have a fluent speaker fix terms and tone'],['Upload as multi-language audio tracks with translated titles and descriptions','Compare watch time by language in YouTube Analytics','Localize thumbnails for the strongest language'],['Make dubbing part of every new upload','Add a third language only if the second adds meaningful watch time','Find local sponsors or affiliates in the new market']]},
+{id:'clip',name:'Clipping: from clipper to clip network',cat:'content',v:'Stack',s:[3,5,1,4,3],minH:1,labor:1,skills:['edit'],need:[],audio:'none',lang:0,calc:'clip',
+ line:'Cut long videos into short clips and get paid per view by brands and creators. Then run the network.',
+ fact:'Late-2026 snapshots put the median campaign at about $1.09–1.30 per 1,000 views, minus a 7–10% platform fee.',
+ pays:'Per-view campaigns on Whop Content Rewards and similar boards. Brands set the rate (seen from $0.20 to $5 per 1,000 views), usually with caps and minimum view counts.',
+ changed:'Clipping has become a standard way for creators and apps to buy distribution. With so many clippers joining, rates have settled around $1–2 per 1,000 views.',
+ scales:'Solo clipping is piece-rate work: guides put beginners at $50–400 a month. It scales two ways. Recruit and train clippers and take a cut, or switch sides and pay $1–2 per 1,000 views to promote your own product.',
+ risks:'Low ceiling solo. Campaigns end without warning, and view-fraud checks can void payouts.',
+ first:'Join 3 campaigns and post 5 clips a day for 2 weeks. Keep only the formats that clear the minimum views.',
+ src:['clip1','clip2','clip3'],
+ plan:[['Join 3 campaigns paying $1+ per 1,000 views with clear rules','Use an AI clipping tool plus manual hook edits; post 5 clips a day','Log views, payouts and rejections per campaign'],['Keep the 2 campaigns with the best pay per hour','Write your clip formula as a one-page SOP','Recruit 2 clippers on a revenue split and train them'],['Grow to 5–10 clippers with weekly quality checks','Track pay per clipper and cut what falls under your target','Or switch sides: launch your own product and pay clippers to promote it']]},
+{id:'shop',name:'AI UGC for TikTok Shop affiliate',cat:'commerce',v:'Build',s:[4,4,1,5,4],minH:1,labor:1,skills:['edit','write','ads'],need:[],audio:'any',lang:0,calc:'shop',
+ line:'Faceless product demos built from hands, b-roll, voiceover and AI-written hooks, earning commission on every sale. It’s your UGC skill, with you keeping the upside.',
+ fact:'Sellers set commissions from 1% to 80%. A commonly repeated estimate puts the US average near 13%, and beauty often pays 10–30%.',
+ pays:'Commission per sale from the seller, plus free samples. Sellers can also run your videos as Shop Ads at a separate commission rate.',
+ changed:'TikTok requires labels on realistic AI-generated content and auto-labels videos carrying C2PA metadata. You can’t use a private adult’s likeness without permission. Creators now lean on AI in production, while younger buyers are wary of obvious AI ads.',
+ scales:'Systematize it: a product research sheet, a hook library, batch-shot b-roll and AI script variants. Then ask sellers for ad spend behind your winners.',
+ risks:'Commission is clawed back on returns. Account health strikes. Policy shifts under the new US joint venture.',
+ first:'Pick one category, request 10 samples, post 3 demos a day for 21 days and track sales per video.',
+ src:['tts-help','tts-avg','tt-ai','emk','ugc'],
+ plan:[['Pick one category with 15%+ commissions and products under $40','Request 10 samples; build a hook library with AI from top videos','Post 3 faceless demos a day: hands, product, voiceover, captions'],['Double down on the 3 products with the best sales per 1,000 views','Label any realistic AI-generated person, as TikTok requires','Ask sellers of your winners for higher commission or ad budget'],['Add live demos or a second account only where policy allows','Keep a sheet of winning hooks, products and commissions','Move buyers onto an email list or into a community for repeat offers']]},
+{id:'fba',name:'Amazon FBA private label',cat:'commerce',v:'Build',s:[5,2,4,3,3],minH:1,skills:['ads','design'],need:['ads'],audio:'none',lang:0,calc:'fba',
+ line:'Your own branded product, fulfilled by Amazon, with AI handling research, listings, images and ad copy.',
+ fact:'US FBA fulfillment fees rise $0.19 per unit on average from January 15, 2027, on top of a 3.5% fuel and logistics surcharge added in April 2026.',
+ pays:'Product margin after the referral fee (about 15% in most categories), FBA fees, advertising and landed cost.',
+ changed:'In 2026 Amazon introduced fulfillment fees by price band, tiered inbound placement fees and a single inbound defect fee. The 2027 changes were announced on November 5, 2026. Run the Fee Preview report for each product before you order.',
+ scales:'Inventory grows with cash, AI cuts research and creative costs, and traffic from your own content lowers ad spend.',
+ risks:'Cash is tied up in stock. Tariffs and fees keep creeping up, and copycats arrive fast.',
+ first:'Validate 3 products with demand data and a landed-cost sheet that still clears a 20% net margin after the 2027 fees.',
+ src:['fba27a','fba27b','fba26'],
+ plan:[['Shortlist 20 products with steady demand and a $25+ price','Build a landed-cost sheet with 2027 FBA fees, 15% referral and ad spend','Order samples from 3 suppliers for the top 3 products'],['Pick the product with 20%+ net margin after every fee','Write the listing and images with AI help, then edit by hand','Place a first order small enough to lose'],['Launch with sponsored ads plus outside traffic from your content','Run the Fee Preview report monthly','Reorder only on proven sell-through; plan product two']]},
+{id:'amzpod',name:'Amazon KDP and Merch on Demand',cat:'commerce',v:'Stack',s:[2,3,1,4,4],minH:0,skills:['write','design'],need:[],audio:'none',lang:0,calc:null,
+ line:'Books, journals and designs printed on demand. No inventory, but thousands of small sellers.',
+ fact:'KDP requires you to disclose AI-generated text, images and translations. The daily cap on new titles is reported as 3 per account.',
+ pays:'KDP royalties per book sold; Merch on Demand royalties per product.',
+ changed:'Third-party reports say Merch on Demand moved to traffic-based royalty tiers in June 2026, paying about double when 15%+ of your sales come from your own outside traffic. Amazon hasn’t confirmed this. Approval rates are reported at 30–40% after waves of AI spam.',
+ scales:'Build a catalogue of evergreen titles and designs in the niche you already make content for, so your own traffic earns the higher tiers.',
+ risks:'Accounts get suspended for missing AI disclosures or low-effort AI work. Floods of copies push prices down.',
+ first:'Publish 3 genuinely useful titles in a niche you know, with correct AI disclosures, and send your own traffic to them.',
+ src:['kdp-ai','kdp-cap','merch1'],
+ plan:[['Pick a niche you know where buyers want practical books or journals','Create 3 titles with real value; disclose any AI-generated text or images','Apply to Merch on Demand with original designs'],['Publish and track sales per title and design','Send your own traffic from pins, shorts and your list','Cut anything that has not sold in 45 days'],['Expand winners into series and variations','Bundle printables or templates as a digital product off Amazon','Keep a record of every AI disclosure you made']]},
+{id:'aff',name:'Faceless affiliate: Pinterest and Amazon Associates',cat:'commerce',v:'Stack',s:[2,2,1,4,3],minH:0,labor:1,skills:['design','write'],need:[],audio:'none',lang:0,calc:null,
+ line:'Pins and short videos pointing to products. Commission without a face or a voice.',
+ fact:'Amazon Associates pays 1–4.5% in most categories (10% for luxury beauty). Since April 14, 2026, orders must ship and be paid within 180 days to count.',
+ pays:'Commission on purchases. Direct programs in software or finance usually pay far more than Amazon.',
+ changed:'Google now sends much less traffic to content sites, pushing affiliates toward search-like platforms such as Pinterest and YouTube. Spammy, low-effort pins can get an account suspended.',
+ scales:'Template systems for pins, AI for the copy, and every click routed to an email list first.',
+ risks:'Low commission rates and slow early results.',
+ first:'Choose a niche with $50+ products, publish 10 pins a day for 30 days, and send clicks to a comparison page you own.',
+ src:['amz-rates','amz-change','pin1','ggl1'],
+ plan:[['Choose a niche with $50+ products and better-paying direct programs','Build one comparison page you own','Create 10 pins or short videos a day from templates'],['Keep only pin formats that earn saves and outbound clicks','Add an email signup to the comparison page','Join 3 direct affiliate programs in the niche'],['Make 2 short videos for each top product','Send a weekly picks email to your list','Turn your best comparison into a paid guide or template']]},
+{id:'skool',name:'Paid community on Skool',cat:'audience',v:'Build',s:[5,3,1,3,2],minH:1,skills:['teach','write'],need:['teach'],audio:'voice',lang:1,calc:'skool',
+ line:'A monthly membership built around one result people want, with courses, calls, templates and peers.',
+ fact:'Skool’s Q4 2025 Games winners added about $10k–14k in monthly recurring revenue each. The top money-category community added about $60k.',
+ pays:'Monthly or annual memberships. The Hobby plan is $9 a month plus 10% + 30¢ per payment. Pro is $99 a month plus 2.9% + 30¢ (3.9% above $900), so Pro is cheaper once revenue passes about $1,267 a month.',
+ changed:'Skool is the merchant of record, so you can’t connect your own Stripe account, and it pays out weekly. The Games leaderboard counts only new recurring revenue.',
+ scales:'Recurring revenue compounds. Your content fills a free group, the free group upgrades to paid, and AI helps with curriculum, onboarding and moderation.',
+ risks:'Churn. Trust is harder to earn without a face, so use your voice, screen recordings and visible results. Selling results you haven’t achieved yourself is the fastest way to fail.',
+ first:'Launch a free group around one painful problem, run a 14-day challenge, then open a paid tier to the first 50 members.',
+ src:['skool-price','skool-price2','skool-games','skool-60k','skool-faq'],
+ plan:[['Define one painful problem and the result your community delivers','Open a free group: 10 posts, 3 resources and a welcome path','Run a 14-day challenge for your first 50 members, fed by your content'],['Open a paid tier: course, weekly call by voice or screen share, templates','Price on the result and test $29–99 a month','Move to Skool Pro once revenue passes about $1,267 a month'],['Track churn weekly and interview everyone who leaves','Use AI to build onboarding, FAQs and lesson summaries','Fund clipping campaigns to grow the free group']]},
+{id:'news',name:'Newsletter media brand',cat:'audience',v:'Build',s:[4,2,1,4,1],minH:1,skills:['write'],need:['write'],audio:'none',lang:1,calc:'news',
+ line:'An email list in one niche, paid by sponsors and premium tiers. No algorithm can take it away.',
+ fact:'beehiiv’s ad network reportedly pays publishers over $1M a month, and beehiiv takes 0% of paid subscription revenue.',
+ pays:'Ad network and direct sponsorships, paid tiers, affiliate links, then your own products sold to the list.',
+ changed:'Google search traffic to publishers fell by about a third in a year (Chartbeat), which makes owned lists worth more. beehiiv expects about $50M in revenue for 2026 and keeps 5–20% of the ads it sells for you (Press Gazette).',
+ scales:'AI drafts and curates while you edit. Referral programs grow the list, and one list can sell many products.',
+ risks:'The list grows slowly without a traffic source, and deliverability needs care.',
+ first:'Pick a weekly format (curation plus one original insight), ship 8 issues, and put a signup link on everything you post.',
+ src:['bh1','bh2','bh3','bh4','ggl1','ggl2'],
+ plan:[['Pick a niche where readers have money to spend or decisions to make','Set a weekly format: 3 curated items plus one original insight','Launch on a platform with referrals and an ad network'],['Add a signup link to every post, video and pin','Publish 8 issues on schedule; track opens and clicks','Start referral rewards at 3 and 10 referrals'],['Join the ad network or sell your first direct sponsor','Test a paid tier with one exclusive resource','Send your first product offer to the list']]},
+{id:'digital',name:'Digital products: Whop, Gumroad, Etsy',cat:'product',v:'Build',s:[4,3,1,4,3],minH:0,skills:['design','write','teach','code'],need:[],audio:'none',lang:0,calc:'dig',
+ line:'Templates, toolkits, courses and software licences. Build once and sell repeatedly.',
+ fact:'Analysts estimate Whop’s 2026 revenue at about $400M+, with 650+ sellers past $1M in lifetime sales.',
+ pays:'Direct sales and subscriptions, minus a marketplace or processing fee.',
+ changed:'Etsy’s October 22, 2026 update bans AI-generated functional guides such as recipes, sewing and knitting patterns, and how-to downloads. It requires AI disclosure and removes bot-made listings. AI-assisted art made under your own creative direction is still allowed.',
+ scales:'One product sells unlimited copies. Bundle products into a membership and sell them to your list and community.',
+ risks:'Marketplaces are flooding with low-effort AI products, so you need distribution you own.',
+ first:'Ship one $29–99 product that saves a specific person hours, and presell it to 20 people before you polish it.',
+ src:['whop','etsy1','etsy2'],
+ plan:[['List 10 tasks your audience does by hand that a template or tool would speed up','Presell the best idea to 20 people before building','Build version one with AI, then test it with 5 buyers'],['Publish with a clear before-and-after sales page','On Etsy, disclose AI and skip AI-made recipes, patterns and how-tos','Make 10 short videos showing the product working'],['Add an upsell or bundle','Move buyers onto a list or into a community','Raise the price every 25 sales until conversion drops']]},
+{id:'app',name:'AI-built app or micro-SaaS',cat:'product',v:'Build',s:[5,1,2,5,2],minH:1,skills:['code','ads','design'],need:['code'],audio:'none',lang:0,calc:'app',
+ line:'A focused subscription app built with AI coding tools and sold to a niche you can reach.',
+ fact:'New app launches rose about 7x from 2022 to 2026, but only 17% of new apps reached $1,000 a month in 2025 (RevenueCat).',
+ pays:'Subscriptions, where app stores take 15% from small developers, or web billing through Stripe.',
+ changed:'Hard paywalls convert almost 6x better than freemium, with similar retention. The top 10% of apps grew revenue 306% while the median barely moved. Stripe data, reported secondhand, shows solo businesses over $1M doubled from 2023 to 2025.',
+ scales:'Software margins. Your faceless content and paid clipping campaigns are the distribution most app builders lack.',
+ risks:'Distribution, not code, is the bottleneck. Generic AI wrapper apps lose customers fast.',
+ first:'Find a niche workflow people already pay for, ship a paywalled MVP in 3 weeks, and buy clip views about it.',
+ src:['rc1','rc2','stripe-solo','mean'],
+ plan:[['Pick a niche workflow where people already pay for clunky tools','Talk to 10 users and write down the one job your app does better','Build a paywalled MVP with AI coding tools in 3 weeks'],['Ship with a hard paywall and a free trial','Make 30 short videos that show the result, not the features','Rework onboarding weekly and track trial-to-paid'],['Buy distribution: fund a clipping campaign at about $1–2 per 1,000 views','Add annual plans once monthly retention holds','Build features only from paying users’ requests']]},
+{id:'pod',name:'Faceless video podcast',cat:'content',v:'Build',s:[4,1,2,3,2],minH:1,skills:['teach','write'],need:[],audio:'voice',lang:1,calc:'yt',
+ line:'A voice-led show with visuals or b-roll instead of a face, built for YouTube’s podcast audience.',
+ fact:'YouTube counts 1B+ monthly podcast viewers watching over 100M hours a day, and in March 2026 it launched Top Podcasts lineups for advertisers.',
+ pays:'YouTube ads and host-read sponsorships, then your community or product.',
+ changed:'An Edison survey cited by YouTube found YouTube is the most-used podcast service among US weekly listeners: 41% against Spotify’s 20%.',
+ scales:'Each episode yields 10+ clips for the short-form network and for clipping campaigns.',
+ risks:'The slowest model to start. It needs a consistent voice and a clear point of view.',
+ first:'Record 6 episodes before launch, then publish weekly and clip every episode.',
+ src:['yt-pod'],
+ plan:[['Define the show: one audience, one promise, one format','Record 6 episodes before launch; use AI for show notes and chapters','Design the visual format: b-roll, motion text or animated audio'],['Publish weekly on YouTube and the audio apps','Cut 10 clips per episode for short-form','Invite guests who bring their own audience'],['Pitch your first sponsor with audience data','Launch a free community or newsletter for listeners','Check retention charts and cut slow intros']]},
+{id:'auto',name:'Automation templates and AI agent kits',cat:'product',v:'Watch',s:[3,2,1,5,3],minH:0,skills:['code'],need:['code'],audio:'none',lang:0,calc:'dig',
+ line:'Ready-made n8n or Make workflows and agent setups, sold to people who can install them themselves.',
+ fact:'n8n’s Creator Hub reportedly requires 3 approved free workflows before you can sell, and creators still ask whether paid templates sell at all.',
+ pays:'Template sales, bundles, and subscriptions to an updated library.',
+ changed:'ChatGPT’s app directory opened to all developers on December 17, 2025. Selling digital goods and subscriptions inside apps isn’t allowed yet, and in-chat checkout is a private beta, so an early presence there buys distribution, not cash.',
+ scales:'Free templates act as lead magnets for a paid library or community.',
+ risks:'Little demand data, and buyers often want setup (client work) rather than files.',
+ first:'Publish 3 free workflows for one niche, track installs, and only then price a bundle.',
+ src:['n8n1','n8n2','oai1','oai2'],
+ plan:[['Pick one niche and its most repetitive task','Publish 3 free workflows with clear setup docs','Track installs, questions and stars'],['Bundle the 5 most-requested workflows as a paid pack','Record screen walkthroughs; no face needed','List on the official hub plus one marketplace'],['Offer an updated library by subscription','Watch ChatGPT app monetization for digital goods','Move buyers into a community where they help each other']]},
+{id:'persona',name:'AI influencer or virtual persona',cat:'content',v:'Watch',s:[4,1,1,5,5],minH:1,labor:1,skills:['design','write','edit'],need:[],audio:'any',lang:0,calc:'short',
+ line:'A consistent AI-generated character with a story, paid through brand deals and subscriptions.',
+ fact:'Vendor guides quote $500–2,000 per sponsored post at 10k–50k followers, after many months of daily posting.',
+ pays:'Brand deals, platform payouts and subscriptions.',
+ changed:'TikTok requires labels on realistic AI people. YouTube’s 2026 update reportedly stops AI personas that present as human experts on health, legal, finance or politics from earning.',
+ scales:'Characters don’t get tired, so one operator can run several personas.',
+ risks:'The highest policy risk on this list, plus audience backlash and deception rules.',
+ first:'Design a clearly fictional, labelled character in an entertainment niche (not advice), post daily for 60 days, and measure saves and follows.',
+ src:['persona1','persona2','tt-ai','yt-inauth'],
+ plan:[['Design a clearly fictional character in an entertainment niche, not advice','Write a look-and-voice bible so every post stays consistent','Label realistic AI content as each platform requires'],['Post daily for 60 days; track saves, shares and follows','Test story-driven series against single posts','Keep health, legal, finance and political advice out of the persona'],['Approach brands only with audience data','Add subscription content where the platform permits it','Spread across 2 platforms to reduce ban risk']]}
+];
+
+const AVOID=[
+ ['AI music streaming farms','Deezer says it demonetizes up to 85% of streams on fully AI-generated tracks as fraud, and that over half of new uploads were AI by mid-2026. Platforms and labels are coordinating takedowns.',['dz1','dz2']],
+ ['Templated AI slop channels','Reddit stories over stock gameplay, top-10 compilations, one template repeated. This is exactly what YouTube’s inauthentic content rule demonetizes.',['yt-inauth','yt-policy']],
+ ['SEO-only affiliate blogs','Google search traffic to publishers fell by about a third in a year. An industry study projects it will halve for leading UK publishers by Q3 2027, and consumer sites are hit hardest.',['ggl1','ggl2']],
+ ['AI recipes and patterns on Etsy','Banned since October 22, 2026, along with other AI-generated how-to guides and bot-made listings.',['etsy1','etsy2']],
+ ['Bulk AI books on KDP','AI disclosure is mandatory, new titles are capped per day, and enforcement has removed books and accounts.',['kdp-ai','kdp-cap']],
+ ['Generic AI wrapper apps','The winners take most: the top 10% of apps grew 306% while the median barely grew. One survey has generic AI tools losing about 6% of revenue a month.',['rc2','mean']],
+ ['Dubbed re-uploads without a license','Re-uploading someone else’s video in another language counts as reused content: no monetization, and strikes.',['yt-policy']],
+ ['AI UGC or social media agency','Left out by your own rule: it is client work. The same skill earns more applied to TikTok Shop, your own brand or your own app.',['ugc']]
+];
+
+const C={
+ yt:{n:'YouTube long-form',mode:'ramp',k:'Revenue',in:[['views','Monthly views',10000,2000000,10000,150000,'n'],['rpm','Ad RPM, $ per 1,000 views',1,30,0.5,8,'$'],['xtra','Sponsors and affiliate, $ per 1,000 views',0,15,0.5,3,'$']],f:v=>v.views/1000*(v.rpm+v.xtra),note:'Finance and software niches run higher RPMs, entertainment lower. Bars assume a straight ramp to this level by month 12.'},
+ short:{n:'Short-form network',mode:'ramp',k:'Revenue',in:[['views','Monthly views, all platforms',500000,100000000,500000,10000000,'n'],['rpm','Blended payout, $ per 1,000 views',0.02,1,0.01,0.15,'$']],f:v=>v.views/1000*v.rpm,note:'Shorts pays cents per 1,000 views. TikTok Creator Rewards pays about $0.40–1.00, on qualified views only. Bars assume a straight ramp by month 12.'},
+ clip:{n:'Clipping network',mode:'ramp',k:'Revenue',in:[['views','Your monthly clip views',100000,20000000,100000,2000000,'n'],['cpm','Campaign rate, $ per 1,000 views',0.2,5,0.05,1.3,'$'],['fee','Platform fee',0,15,1,10,'%'],['team','Clippers on your team',0,30,1,0,'n'],['tv','Views per clipper per month',100000,5000000,100000,1000000,'n'],['cut','Your cut of team earnings',0,40,1,20,'%']],f:v=>{const r=v.cpm*(1-v.fee/100)/1000;return v.views*r+v.team*v.tv*r*v.cut/100},note:'Late-2026 median campaigns paid about $1.09–1.30 per 1,000 views. Bars assume a straight ramp by month 12.'},
+ shop:{n:'TikTok Shop affiliate',mode:'ramp',k:'Commission',in:[['views','Monthly video views',100000,20000000,100000,2000000,'n'],['ctr','Viewers who tap the product',0.2,5,0.1,1.5,'%'],['cvr','Tappers who buy',1,15,0.5,5,'%'],['aov','Average order, $',10,100,1,30,'$'],['com','Commission',1,40,1,13,'%']],f:v=>v.views*v.ctr/100*v.cvr/100*v.aov*v.com/100,note:'Each seller sets the commission; about 13% is a commonly repeated US average. Returns are clawed back. Bars assume a straight ramp by month 12.'},
+ skool:{n:'Paid community',mode:'grow',k:'Revenue after Skool fees',in:[['add','New paying members per month',1,200,1,15,'n'],['price','Price per month, $',9,299,1,49,'$'],['churn','Monthly churn',2,25,1,8,'%']],f:v=>{let m=0;return Array.from({length:12},()=>{m=m*(1-v.churn/100)+v.add;return m*v.price*(1-0.029)-0.3*m-99})},note:'Uses Skool Pro: $99 a month plus 2.9% + 30¢ per payment. Members compound: new joins minus churn each month.'},
+ news:{n:'Newsletter',mode:'grow',k:'Revenue',in:[['add','New subscribers per month',100,20000,100,1000,'n'],['sends','Issues per month',4,30,1,8,'n'],['open','Open rate',20,70,1,45,'%'],['cpm','Ad rate, $ per 1,000 opens',10,80,1,30,'$'],['paid','Readers on a paid tier',0,5,0.1,1,'%'],['pp','Paid tier price per month, $',3,30,1,8,'$'],['churn','Monthly unsubscribes',0,5,0.5,2,'%']],f:v=>{let s=0;return Array.from({length:12},()=>{s=s*(1-v.churn/100)+v.add;return s*v.open/100*v.sends/1000*v.cpm+s*v.paid/100*v.pp})},note:'Assumes every issue carries one ad slot at this rate. The list compounds: new subscribers minus unsubscribes.'},
+ app:{n:'App or micro-SaaS',mode:'grow',k:'Revenue after store fee',in:[['add','New trials or installs per month',100,50000,100,1500,'n'],['conv','Trial to paid',1,15,0.5,3,'%'],['price','Price per month, $',2,40,0.5,10,'$'],['churn','Monthly churn',2,20,1,7,'%']],f:v=>{let s=0;return Array.from({length:12},()=>{s=s*(1-v.churn/100)+v.add*v.conv/100;return s*v.price*0.85})},note:'Applies the 15% small-developer store commission. Subscribers compound: new payers minus churn.'},
+ dig:{n:'Digital product',mode:'ramp',k:'Revenue',in:[['vis','Sales page visitors per month',500,200000,500,10000,'n'],['conv','Visitors who buy',0.2,8,0.1,1.5,'%'],['price','Price, $',5,300,1,49,'$'],['fee','Platform and processing fees',0,15,1,6,'%']],f:v=>v.vis*v.conv/100*v.price*(1-v.fee/100),note:'Bars assume traffic ramps straight to this level by month 12.'},
+ fba:{n:'Amazon FBA',mode:'ramp',k:'Net profit',in:[['units','Units sold per month',50,5000,50,400,'n'],['price','Selling price, $',10,80,0.5,29.5,'$'],['cost','Landed cost per unit, $',2,30,0.5,7,'$'],['fee','FBA fee per unit, $ (2027 rates)',2.5,12,0.1,4.6,'$'],['ads','Ad spend, % of sales',0,30,1,12,'%']],f:v=>v.units*(v.price*(1-0.15-v.ads/100)-v.cost-v.fee),note:'Includes a 15% referral fee. Check your own product’s fees in Seller Central. Bars assume a straight ramp by month 12.'}
+};
+
+const DEF={budget:1,hours:1,skills:['write','edit'],goal:'bal',risk:'med',voice:'ai',lang:'no'};
+let A=Object.assign({},DEF,store.get('fim27-ans',{}));
+let F='all',SORT='fit',calcId=store.get('fim27-calc','yt'),CV=store.get('fim27-cv',{}),planSel=store.get('fim27-psel','auto');
+if(!C[calcId])calcId='yt';
+
+function fit(m,a){
+ let s=55;const why=[],con=[];const[ceil,speed,cost,ai,risk]=m.s;
+ s+=a.goal==='fast'?8*(speed-3)+2*(ceil-3):a.goal==='asset'?8*(ceil-3)+2*(speed-3):4*(speed-3)+4*(ceil-3);
+ if(a.goal==='fast'&&speed>=4)why.push('Pays early: first income can come within weeks');
+ if(a.goal==='asset'&&ceil>=5)why.push('High ceiling: builds an asset you could sell');
+ const need=[0,0,0,1,2,3][cost];
+ if(a.budget<need){s-=18*(need-a.budget);con.push('Needs about '+NEED[need]+' to start')}
+ else if(a.budget>=2&&cost>=4){s+=6;why.push('Your budget can fund inventory most people can’t')}
+ if(a.hours<m.minH){s-=12*(m.minH-a.hours);con.push('Needs more weekly hours than you have')}
+ if(m.labor&&a.hours===0){s-=10;con.push('Needs daily output; hard under 10 hours a week')}
+ if(m.labor&&a.hours>=2)s+=4;
+ if(speed<=2&&a.hours>=2)s+=4;
+ const hit=m.skills.filter(k=>a.skills.includes(k));
+ s+=Math.min(hit.length*7,18);
+ if(hit.length)why.push('Uses your '+hit.slice(0,2).map(k=>SK[k]).join(' and ')+' skills');
+ const miss=m.need.filter(k=>!a.skills.includes(k));
+ if(miss.length){s-=10*miss.length;con.push('Needs '+miss.map(k=>SK[k]).join(', ')+': learn it or partner for it')}
+ if(a.risk==='low'){s-=6*(risk-2);if(risk>=4)con.push('Exposed to sudden platform policy changes')}
+ else if(a.risk==='med')s-=3*(risk-3);
+ else s+=3*(ceil-3);
+ if(a.risk==='low'&&risk<=1)why.push('You own the audience, so algorithm changes hurt less');
+ if(a.voice==='none'){if(m.audio==='voice'){s-=14;con.push('Works best with your own voice')}else if(m.audio==='none'){s+=5;why.push('Needs no voice and no face')}else if(m.cat==='content')s-=4}
+ if(a.voice==='own'&&m.audio==='voice'){s+=6;why.push('Your real voice builds trust AI voices can’t')}
+ if(a.voice==='ai'&&m.audio==='voice'){s-=6;con.push('Works best with a real voice')}
+ if(a.lang==='yes'&&m.lang){s+=m.lang===2?14:5;why.push('A second language opens less crowded markets')}
+ if(a.lang==='no'&&m.lang===2){s-=10;con.push('Needs a fluent checker for the second language')}
+ s+=2*(ai-3);
+ if(ai>=5)why.push('AI does most of the production work');
+ if(m.v==='Watch')s-=5;
+ return{score:Math.max(5,Math.min(97,Math.round(s))),why,con};
+}
+
+function readForm(){
+ const f=$('#quiz');
+ A={budget:+f.budget.value,hours:+f.hours.value,skills:[...f.querySelectorAll('input[name=skills]:checked')].map(i=>i.value),goal:f.goal.value,risk:f.risk.value,voice:f.voice.value,lang:f.lang.value};
+ store.set('fim27-ans',A);
+}
+function fillForm(){
+ const f=$('#quiz');
+ for(const n of ['budget','hours','goal','risk','voice','lang']){const el=f.querySelector(`input[name=${n}][value="${A[n]}"]`);if(el)el.checked=true}
+ f.querySelectorAll('input[name=skills]').forEach(i=>{i.checked=A.skills.includes(i.value)});
+}
+
+const meter=(n,r)=>`<dd${r?' class="r"':''}>${[1,2,3,4,5].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</dd>`;
+const srcLinks=ids=>ids.map(id=>`<a href="${S[id][1]}">${S[id][0]}</a>`).join('; ');
+
+function renderCards(){
+ $('#cards').innerHTML=M.map(m=>`<article class="card" id="m-${m.id}">
+  <div class="ch"><h3>${m.name}</h3><div class="fit"><span data-fit="${m.id}">0%</span><small>fit</small></div></div>
+  <p class="tags"><span class="v ${m.v}">${m.v}</span><span class="cat">${CAT[m.cat]}</span></p>
+  <p>${m.line}</p>
+  <dl class="m"><dt>Ceiling</dt>${meter(m.s[0])}<dt>Speed to first $</dt>${meter(m.s[1])}<dt>Cash needed</dt>${meter(m.s[2])}<dt>AI leverage</dt>${meter(m.s[3])}<dt>Platform risk</dt>${meter(m.s[4],1)}</dl>
+  <p class="fact">${m.fact}</p>
+  <details><summary>Researched details and sources</summary>
+   <h4>How it pays</h4><p>${m.pays}</p>
+   <h4>What changed in 2026</h4><p>${m.changed}</p>
+   <h4>How it scales</h4><p>${m.scales}</p>
+   <h4>Risks</h4><p>${m.risks}</p>
+   <h4>First move</h4><p>${m.first}</p>
+   <p class="src">Sources: ${srcLinks(m.src)}</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">${m.calc?`<button class="btn ghost" type="button" data-calc="${m.calc}">Model it</button>`:''}<button class="btn ghost" type="button" data-plan="${m.id}">90-day plan</button></div>
+  </details></article>`).join('');
+}
+
+function update(){
+ const sc=M.map(m=>({m,...fit(m,A)}));
+ const by=Object.fromEntries(sc.map(x=>[x.m.id,x]));
+ const ranked=[...sc].sort((a,b)=>b.score-a.score);
+ // hero ranking
+ $('#rank').innerHTML=ranked.slice(0,6).map(x=>`<li><a href="#m-${x.m.id}" data-open="${x.m.id}"><span class="rn">${x.m.name}</span><span class="rp">${x.score}%</span></a><div class="rb"><i style="width:${x.score}%"></i></div><p class="rw">${x.why[0]||x.m.line}${x.con[0]?' · Watch out: '+x.con[0].charAt(0).toLowerCase()+x.con[0].slice(1):''}</p></li>`).join('');
+ // card fits and order
+ for(const x of sc){const el=document.querySelector(`[data-fit="${x.m.id}"]`);if(el)el.textContent=x.score+'%'}
+ const key={fit:x=>-x.score,ceil:x=>-x.m.s[0]*100-x.score/100,speed:x=>-x.m.s[1]*100-x.score/100,cost:x=>x.m.s[2]*100-x.score/100,risk:x=>x.m.s[4]*100-x.score/100}[SORT];
+ [...sc].sort((a,b)=>key(a)-key(b)).forEach((x,i)=>{const c=$('#m-'+x.m.id);c.style.order=i;c.hidden=!(F==='all'||(F==='watch'?x.m.v==='Watch':x.m.cat===F))});
+ // stack
+ const L=[['Attention engine','Gets cheap views. Platform payouts are a bonus, not the plan.',['ytlong','short','pod','shop','aff','persona']],['Owned audience','Moves viewers onto a list or group you control, safe from algorithm swings.',['news','skool']],['Product you price','Recurring revenue and margins you set yourself.',['skool','digital','app','amzpod','fba','auto']],['Multiplier','More reach without more of your hours.',['lang','clip']]];
+ const used=new Set();
+ const picks=L.map(([n,d,ids])=>{const b=ids.filter(i=>!used.has(i)).map(i=>by[i]).sort((a,b)=>b.score-a.score)[0];used.add(b.m.id);return{n,d,b}});
+ $('#steps').innerHTML=picks.map(p=>`<div class="step"><div class="ln">${p.n}</div><h3><a href="#m-${p.b.m.id}" data-open="${p.b.m.id}">${p.b.m.name}</a></h3><div class="sf">${p.b.score}% fit</div><p style="margin:6px 0 0">${p.d}</p></div>`).join('');
+ const top=ranked[0];
+ const rest=picks.map(p=>p.b.m).filter(m=>m.id!==top.m.id);
+ $('#stackline').innerHTML=`Start with <b>${top.m.name}</b>. Build around it with <b>${rest[0].name}</b> and <b>${rest[1].name}</b>. See <a href="#stack">your stack</a> and <a href="#plan">90-day plan</a>.`;
+ renderPlan(top.m.id);
+}
+
+function renderPlan(topId){
+ const sel=$('#psel');
+ const topM=M.find(m=>m.id===topId);
+ sel.innerHTML=`<option value="auto">Your top fit: ${topM.name}</option>`+M.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+ sel.value=M.some(m=>m.id===planSel)?planSel:'auto';
+ const m=sel.value==='auto'?topM:M.find(x=>x.id===sel.value);
+ $('#ptitle').textContent='Your 90-day plan: '+m.name;
+ const done=store.get('fim27-plan-'+m.id,[]);
+ $('#pgrid').innerHTML=m.plan.map((ph,i)=>`<div class="ph"><h3>Days ${['1–30','31–60','61–90'][i]}</h3><ul>${ph.map((t,j)=>{const k=i*3+j;return`<li><label><input type="checkbox" id="p-${m.id}-${k}" data-k="${k}" data-m="${m.id}"${done.includes(k)?' checked':''}><span>${t}</span></label></li>`}).join('')}</ul></div>`).join('');
+ $('#pgrid').dataset.m=m.id;
+}
+
+function renderCalc(){
+ $('#ctabs').innerHTML=Object.entries(C).map(([id,c])=>`<button type="button" data-c="${id}" aria-pressed="${id===calcId}">${c.n}</button>`).join('');
+ const c=C[calcId];const vals=Object.assign({},...c.in.map(i=>({[i[0]]:i[5]})),CV[calcId]||{});
+ $('#cin').innerHTML=c.in.map(([k,l,mn,mx,st,,u])=>`<div class="rg"><label for="ci-${calcId}-${k}">${l}<output id="co-${calcId}-${k}"></output></label><input type="range" id="ci-${calcId}-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${vals[k]}"></div>`).join('')+`<button class="btn ghost" type="button" id="creset">Reset to defaults</button>`;
+ calc();
+}
+function fmt(v,u){return u==='$'?'$'+(v<10&&v%1?v.toFixed(2):v.toLocaleString('en-US')):u==='%'?v+'%':v.toLocaleString('en-US')}
+function calc(){
+ const c=C[calcId];const v={};
+ c.in.forEach(([k,,,,,,u])=>{const el=$(`#ci-${calcId}-${k}`);v[k]=+el.value;$(`#co-${calcId}-${k}`).textContent=fmt(v[k],u)});
+ CV[calcId]=v;store.set('fim27-cv',CV);
+ const months=c.mode==='grow'?c.f(v):Array.from({length:12},(_,i)=>c.f(v)*(i+1)/12);
+ const last=months[11],tot=months.reduce((a,b)=>a+b,0),mx=Math.max(...months,1);
+ $('#ckind').textContent=c.k+' per month by month 12';
+ $('#cbig').textContent=money(last);
+ $('#ctotal').textContent='First 12 months combined: '+money(tot);
+ $('#cbars').innerHTML=months.map(x=>`<div style="height:${Math.max(0,x)/mx*100}%"></div>`).join('');
+ $('#cnote').textContent=c.note;
+}
+
+function renderStatic(){
+ $('#agrid').innerHTML=AVOID.map(([t,d,s])=>`<div class="av"><h3>${t}</h3><p>${d}</p><p class="small">${s.map(id=>`<a href="${S[id][1]}">${S[id][0]}</a>`).join('; ')}</p></div>`).join('');
+ $('#sgrid').innerHTML=['p','n','e'].map(k=>`<div><h3>${KIND[k]}</h3><ul>${Object.values(S).filter(x=>x[2]===k).map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></div>`).join('');
+}
+
+function openCard(id){
+ const c=$('#m-'+id);if(!c)return;
+ if(c.hidden){F='all';document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='all'));update()}
+ const d=c.querySelector('details');if(d)d.open=true;
+}
+
+// boot
+fillForm();renderCards();renderStatic();renderCalc();update();
+
+$('#quiz').addEventListener('change',()=>{readForm();update()});
+$('#reset').addEventListener('click',()=>{A=Object.assign({},DEF,{skills:[...DEF.skills]});store.set('fim27-ans',A);fillForm();update()});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
+$('#sort').addEventListener('change',e=>{SORT=e.target.value;update()});
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');if(o)openCard(o.dataset.open);
+ const c=e.target.closest('[data-calc]');if(c){calcId=c.dataset.calc;store.set('fim27-calc',calcId);renderCalc();$('#calc').scrollIntoView()}
+ const p=e.target.closest('[data-plan]');if(p){planSel=p.dataset.plan;store.set('fim27-psel',planSel);update();$('#plan').scrollIntoView()}
+});
+$('#ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;calcId=b.dataset.c;store.set('fim27-calc',calcId);renderCalc()});
+$('#cin').addEventListener('input',e=>{if(e.target.type==='range')calc()});
+$('#cin').addEventListener('click',e=>{if(e.target.id==='creset'){delete CV[calcId];store.set('fim27-cv',CV);renderCalc()}});
+$('#psel').addEventListener('change',e=>{planSel=e.target.value;store.set('fim27-psel',planSel);update()});
+$('#pgrid').addEventListener('change',e=>{const t=e.target;if(t.type!=='checkbox')return;const key='fim27-plan-'+t.dataset.m;const d=new Set(store.get(key,[]));t.checked?d.add(+t.dataset.k):d.delete(+t.dataset.k);store.set(key,[...d])});
+$('#pcopy').addEventListener('click',async()=>{
+ const id=$('#pgrid').dataset.m;const m=M.find(x=>x.id===id);
+ const txt='90-day plan: '+m.name+'\n\n'+m.plan.map((ph,i)=>'Days '+['1–30','31–60','61–90'][i]+'\n'+ph.map(t=>'- '+t).join('\n')).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);$('#pmsg').textContent='Copied.'}catch(err){$('#pmsg').textContent='Copy was blocked here. Select the plan text instead.'}
+});
+}
+</script>
+</body>
+</html>
