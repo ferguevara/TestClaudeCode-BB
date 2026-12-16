@@ -1,0 +1,717 @@
+{
+  "title": "Chosen faceless income ideas",
+  "source_page": "https://claude.ai/artifact/VXxjKxnHGXJRhmkPMVsuXc",
+  "researched_on": "2026-12-14",
+  "exported_on": "2026-12-16",
+  "fit_profile": {
+    "skills": [
+      "Coding",
+      "Design",
+      "Research & data"
+    ],
+    "start_budget_usd_max": 5000,
+    "hours_per_week": 10,
+    "risk_tolerance": "medium",
+    "goal": "balanced"
+  },
+  "field_notes": {
+    "typical_monthly_revenue_usd": "Revenue range at about month 12 for someone who keeps going (roughly the 60th-80th percentile of people who do not quit). The median across everyone who starts is near $0 for most models.",
+    "realistic_year_cap_usd": "What the top ~5% of solo or two-person operators reach per year; not outliers.",
+    "scores": "1-5. Higher is better for automation, scale and faceless; higher is worse for competition and platform_ai_risk.",
+    "evidence_quality": "Platform data, Survey/press, Vendor/self-reported, or Estimate (no direct data found).",
+    "fit_score": "0-100 for the fit_profile above."
+  },
+  "summary": {
+    "count": 16,
+    "by_verdict": {
+      "Strong": 4,
+      "Viable": 7,
+      "Tough": 5
+    },
+    "by_category": {
+      "Digital products": 2,
+      "Software & AI": 7,
+      "Sites & data": 2,
+      "Content & media": 5
+    }
+  },
+  "ideas": [
+    {
+      "selection_order": 1,
+      "id": 13,
+      "name": "Framer website templates",
+      "category": "Digital products",
+      "description": "Ready-made Framer sites for a specific use, sold in Framer’s marketplace.",
+      "verdict": "Strong",
+      "fit_score": 96,
+      "typical_monthly_revenue_usd": {
+        "low": 300,
+        "high": 5000
+      },
+      "realistic_year_cap_usd": 250000,
+      "start_cost": "$0",
+      "start_cost_estimate_usd": 0,
+      "months_to_first_revenue": 2,
+      "hours_per_week": 10,
+      "scores": {
+        "automation": 5,
+        "scale": 4,
+        "faceless": 5,
+        "competition": 4,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Design"
+      ],
+      "evidence_quality": "Platform data",
+      "evidence": "Framer paid creators $6.5M in 2025 and creators keep 100% of template sales. Self-reported top creators show $13–24k months; most report hundreds to low thousands, and some saw sales tighten in 2026.",
+      "sources": [
+        {
+          "title": "Framer Creators program",
+          "url": "https://framer.com/creators"
+        }
+      ],
+      "watch_out": "One-platform dependency; Framer’s own AI site generator competes with templates.",
+      "first_step": "Ship 3 templates for narrow uses (SaaS changelog, clinic, agency) and iterate on the one that sells.",
+      "exit": "Not transferable; income only."
+    },
+    {
+      "selection_order": 2,
+      "id": 31,
+      "name": "Apify actors and data APIs",
+      "category": "Software & AI",
+      "description": "Publish scrapers, automations and data APIs on the Apify Store; users pay per run or per result.",
+      "verdict": "Strong",
+      "fit_score": 95,
+      "typical_monthly_revenue_usd": {
+        "low": 100,
+        "high": 2000
+      },
+      "realistic_year_cap_usd": 150000,
+      "start_cost": "$0",
+      "start_cost_estimate_usd": 0,
+      "months_to_first_revenue": 2,
+      "hours_per_week": 10,
+      "scores": {
+        "automation": 5,
+        "scale": 4,
+        "faceless": 5,
+        "competition": 3,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Coding",
+        "Research & data"
+      ],
+      "evidence_quality": "Platform data",
+      "evidence": "Apify says it paid $563k to community developers in September 2025 alone (6x the year before) and $4M+ all-time. Developers keep 80%; top creators exceed $10k MRR (company claims).",
+      "sources": [
+        {
+          "title": "Apify $1M developer push (press release)",
+          "url": "https://natlawreview.com/press-releases/apify-bets-1m-independent-developers-building-ais-missing-tools"
+        },
+        {
+          "title": "Apify developer payouts",
+          "url": "https://help.apify.com/en/articles/10057167-how-developer-payouts-work"
+        }
+      ],
+      "watch_out": "Scrapers break when sites change; stay within site terms and data-protection law.",
+      "first_step": "Find data people in your field collect by hand and publish one robust actor.",
+      "exit": null
+    },
+    {
+      "selection_order": 3,
+      "id": 25,
+      "name": "Chrome extension with a paid tier",
+      "category": "Software & AI",
+      "description": "Browser extension that speeds up a workflow inside a tool people use all day.",
+      "verdict": "Viable",
+      "fit_score": 81,
+      "typical_monthly_revenue_usd": {
+        "low": 100,
+        "high": 2000
+      },
+      "realistic_year_cap_usd": 250000,
+      "start_cost": "$0–300",
+      "start_cost_estimate_usd": 100,
+      "months_to_first_revenue": 3,
+      "hours_per_week": 10,
+      "scores": {
+        "automation": 5,
+        "scale": 4,
+        "faceless": 5,
+        "competition": 4,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Coding"
+      ],
+      "evidence_quality": "Vendor/self-reported",
+      "evidence": "Freemium extensions convert roughly 2–5% (vendor estimate). One developer with 38 extensions reported $31 MRR; ExtensionPay says its developers have made $25k+ in total. Business workflow tools do best.",
+      "sources": [
+        {
+          "title": "Freemium extension real numbers (DEV)",
+          "url": "https://dev.to/ktg0215/real-numbers-freemium-chrome-extension-monetization-after-6-months-5hga"
+        },
+        {
+          "title": "ExtensionPay (Indie Hackers)",
+          "url": "https://www.indiehackers.com/product/extensionpay"
+        }
+      ],
+      "watch_out": "Copycats and Chrome Web Store policy changes.",
+      "first_step": "Build for a tool your users live in (CRM, LinkedIn, Gmail) with a paid tier from day one.",
+      "exit": "Sellable with recurring revenue."
+    },
+    {
+      "selection_order": 4,
+      "id": 24,
+      "name": "B2B micro-SaaS",
+      "category": "Software & AI",
+      "description": "Small subscription software that solves one painful workflow for a specific type of business.",
+      "verdict": "Strong",
+      "fit_score": 78,
+      "typical_monthly_revenue_usd": {
+        "low": 200,
+        "high": 3000
+      },
+      "realistic_year_cap_usd": 600000,
+      "start_cost": "$100–2k",
+      "start_cost_estimate_usd": 500,
+      "months_to_first_revenue": 4,
+      "hours_per_week": 15,
+      "scores": {
+        "automation": 4,
+        "scale": 5,
+        "faceless": 5,
+        "competition": 3,
+        "platform_ai_risk": 2
+      },
+      "skills_needed": [
+        "Coding",
+        "Design",
+        "Marketing & SEO"
+      ],
+      "evidence_quality": "Vendor/self-reported",
+      "evidence": "Across 3,787 revenue-making indie SaaS, median revenue is $145 a month and the mean $4,298 (self-reported). Profitable micro-SaaS reportedly sits near $4.2k MRR at 64–76% margins. Top-quartile SaaS sells for about 6x annual profit on Flippa.",
+      "sources": [
+        {
+          "title": "State of indie SaaS revenue (BigIdeasDB)",
+          "url": "https://bigideasdb.com/state-of-indie-saas-revenue-2026"
+        },
+        {
+          "title": "State of Micro-SaaS 2025 (Freemius)",
+          "url": "https://freemius.com/blog/state-of-micro-saas-2025/"
+        },
+        {
+          "title": "Valuation multiples (Flippa)",
+          "url": "https://flippa.com/blog/business-valuation-multipliers-by-industry/"
+        }
+      ],
+      "watch_out": "Distribution, not code, kills most of them. Validate with pre-sales first.",
+      "first_step": "Interview 15 people in an industry you know; build only after 5 pre-pay.",
+      "exit": "The most sellable asset type here."
+    },
+    {
+      "selection_order": 5,
+      "id": 38,
+      "name": "Niche directory with paid listings",
+      "category": "Sites & data",
+      "description": "Searchable directory of vendors, tools or venues in one niche, earning from featured listings, paid submissions and ads.",
+      "verdict": "Strong",
+      "fit_score": 78,
+      "typical_monthly_revenue_usd": {
+        "low": 200,
+        "high": 2500
+      },
+      "realistic_year_cap_usd": 200000,
+      "start_cost": "$100–1k",
+      "start_cost_estimate_usd": 400,
+      "months_to_first_revenue": 5,
+      "hours_per_week": 10,
+      "scores": {
+        "automation": 4,
+        "scale": 4,
+        "faceless": 5,
+        "competition": 3,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Coding",
+        "Research & data",
+        "Marketing & SEO"
+      ],
+      "evidence_quality": "Vendor/self-reported",
+      "evidence": "Niche Pursuits profiled a builder whose directory sites earn $2,500+ a month (Aug 2025). Collecting and enriching listings can be automated with scrapers and AI.",
+      "sources": [
+        {
+          "title": "Frey Chu directory sites (Niche Pursuits)",
+          "url": "https://www.nichepursuits.com/frey-chu-directory-sites/"
+        }
+      ],
+      "watch_out": "Needs search traffic, and the first paid listings are the hardest sale.",
+      "first_step": "Pick a niche where buyers compare providers, scrape and enrich 500 listings, launch.",
+      "exit": "Sellable."
+    },
+    {
+      "selection_order": 6,
+      "id": 35,
+      "name": "HTML5 browser games",
+      "category": "Software & AI",
+      "description": "Small casual games published on CrazyGames, Poki and similar portals for an ad-revenue share.",
+      "verdict": "Viable",
+      "fit_score": 77,
+      "typical_monthly_revenue_usd": {
+        "low": 100,
+        "high": 2000
+      },
+      "realistic_year_cap_usd": 200000,
+      "start_cost": "$0–500",
+      "start_cost_estimate_usd": 100,
+      "months_to_first_revenue": 4,
+      "hours_per_week": 15,
+      "scores": {
+        "automation": 5,
+        "scale": 4,
+        "faceless": 5,
+        "competition": 4,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Coding",
+        "Design"
+      ],
+      "evidence_quality": "Vendor/self-reported",
+      "evidence": "CrazyGames’ 2026 jam terms gave developers 60% of ad revenue and 70% of in-game purchases; Poki negotiates per title. A good casual game typically clears $200–2,000 a month (guide estimate).",
+      "sources": [
+        {
+          "title": "Poki vs CrazyGames revenue share (Playgama)",
+          "url": "https://playgama.com/blog/business-faqs/poki-vs-crazygames-vs-gamedistribution-revenue-share/"
+        },
+        {
+          "title": "Publishing on CrazyGames (Cinevva)",
+          "url": "https://app.cinevva.com/guides/publish-game-crazygames"
+        }
+      ],
+      "watch_out": "Hit-driven; most games earn little.",
+      "first_step": "Ship 5 small games in 3 months, then invest in the one with the best retention.",
+      "exit": null
+    },
+    {
+      "selection_order": 7,
+      "id": 28,
+      "name": "Figma plugin",
+      "category": "Software & AI",
+      "description": "Paid plugin that automates a tedious design task inside Figma.",
+      "verdict": "Viable",
+      "fit_score": 76,
+      "typical_monthly_revenue_usd": {
+        "low": 50,
+        "high": 1000
+      },
+      "realistic_year_cap_usd": 100000,
+      "start_cost": "$0",
+      "start_cost_estimate_usd": 0,
+      "months_to_first_revenue": 3,
+      "hours_per_week": 8,
+      "scores": {
+        "automation": 5,
+        "scale": 4,
+        "faceless": 5,
+        "competition": 3,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Coding",
+        "Design"
+      ],
+      "evidence_quality": "Estimate",
+      "evidence": "No dataset found. Figma Community supports paid resources; the market is small but designers pay for real time-savers.",
+      "sources": [],
+      "watch_out": "Figma ships native features that can erase a plugin overnight.",
+      "first_step": "Automate a design-ops task you do every week.",
+      "exit": null
+    },
+    {
+      "selection_order": 8,
+      "id": 30,
+      "name": "Single-purpose AI web tool",
+      "category": "Software & AI",
+      "description": "A focused AI tool for one job, sold on credits or a subscription.",
+      "verdict": "Viable",
+      "fit_score": 66,
+      "typical_monthly_revenue_usd": {
+        "low": 100,
+        "high": 3000
+      },
+      "realistic_year_cap_usd": 400000,
+      "start_cost": "$100–1k",
+      "start_cost_estimate_usd": 500,
+      "months_to_first_revenue": 2,
+      "hours_per_week": 12,
+      "scores": {
+        "automation": 5,
+        "scale": 5,
+        "faceless": 5,
+        "competition": 5,
+        "platform_ai_risk": 4
+      },
+      "skills_needed": [
+        "Coding",
+        "Marketing & SEO"
+      ],
+      "evidence_quality": "Platform data",
+      "evidence": "RevenueCat: apps with an AI component reach a median revenue per install of $0.63 after 60 days, double the $0.31 overall. Model API costs scale with use, so pricing has to cover them.",
+      "sources": [
+        {
+          "title": "State of Subscription Apps 2025 (RevenueCat)",
+          "url": "https://revenuecat.com/state-of-subscription-apps-2025"
+        }
+      ],
+      "watch_out": "General assistants can absorb your feature for free; anchor on proprietary data or integrations.",
+      "first_step": "Wrap one workflow with a clear before and after (e.g. tender summaries) and sell credits.",
+      "exit": null
+    },
+    {
+      "selection_order": 9,
+      "id": 39,
+      "name": "Niche job board",
+      "category": "Sites & data",
+      "description": "Job board for one profession or industry, earning from paid and featured posts.",
+      "verdict": "Viable",
+      "fit_score": 65,
+      "typical_monthly_revenue_usd": {
+        "low": 100,
+        "high": 2000
+      },
+      "realistic_year_cap_usd": 250000,
+      "start_cost": "$50–500",
+      "start_cost_estimate_usd": 150,
+      "months_to_first_revenue": 6,
+      "hours_per_week": 8,
+      "scores": {
+        "automation": 4,
+        "scale": 3,
+        "faceless": 5,
+        "competition": 3,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Coding",
+        "Marketing & SEO"
+      ],
+      "evidence_quality": "Vendor/self-reported",
+      "evidence": "An Indie Hackers founder passed $5k MRR on a remote-jobs board after 3 years, on about $6 a month of hosting. A new plumbing-jobs board sold $190 in a month. Niche posts fetch $300–600 (vendor estimate).",
+      "sources": [
+        {
+          "title": "Job board passes $5k MRR (Indie Hackers)",
+          "url": "https://www.indiehackers.com/post/my-job-board-has-passed-5k-mrr-after-3-years-of-building-527416c1c1"
+        }
+      ],
+      "watch_out": "Two-sided cold start: you need both jobs and job seekers.",
+      "first_step": "Aggregate jobs automatically, build the email list, then sell featured posts.",
+      "exit": "Sellable."
+    },
+    {
+      "selection_order": 10,
+      "id": 8,
+      "name": "Low-content books",
+      "category": "Content & media",
+      "description": "Journals, logbooks, puzzle and colouring books printed on demand through KDP.",
+      "verdict": "Tough",
+      "fit_score": 62,
+      "typical_monthly_revenue_usd": {
+        "low": 30,
+        "high": 500
+      },
+      "realistic_year_cap_usd": 60000,
+      "start_cost": "$0–300",
+      "start_cost_estimate_usd": 100,
+      "months_to_first_revenue": 2,
+      "hours_per_week": 6,
+      "scores": {
+        "automation": 4,
+        "scale": 3,
+        "faceless": 5,
+        "competition": 5,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Design"
+      ],
+      "evidence_quality": "Vendor/self-reported",
+      "evidence": "A sales-rank model estimates the median KDP title earns about $20 a month. The category is flooded with near-identical titles.",
+      "sources": [
+        {
+          "title": "KDP title earnings model (Profitable.app)",
+          "url": "https://profitable.app/kdp/stats/author-earnings"
+        }
+      ],
+      "watch_out": "AI-generated interiors keep pushing prices down.",
+      "first_step": "Make 20 titles for one specific audience, not 200 generic ones.",
+      "exit": "Not sellable in practice."
+    },
+    {
+      "selection_order": 11,
+      "id": 29,
+      "name": "Subscription mobile utility app",
+      "category": "Software & AI",
+      "description": "Small iOS/Android app with a subscription paywall (scanner, tracker, converter).",
+      "verdict": "Tough",
+      "fit_score": 59,
+      "typical_monthly_revenue_usd": {
+        "low": 50,
+        "high": 1500
+      },
+      "realistic_year_cap_usd": 500000,
+      "start_cost": "$100–1k",
+      "start_cost_estimate_usd": 500,
+      "months_to_first_revenue": 4,
+      "hours_per_week": 15,
+      "scores": {
+        "automation": 4,
+        "scale": 5,
+        "faceless": 5,
+        "competition": 5,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Coding",
+        "Design",
+        "Marketing & SEO"
+      ],
+      "evidence_quality": "Platform data",
+      "evidence": "RevenueCat 2025: the median app earns under $50 a month a year after launch; the top 5% make $8,880+. App Store releases jumped 24% to 557k in 2025 as AI coding tools spread, while downloads grew only 2–3%.",
+      "sources": [
+        {
+          "title": "Most apps miss $1k/month (TechRepublic)",
+          "url": "https://www.techrepublic.com/article/news-apps-revenue-developers/"
+        },
+        {
+          "title": "State of Subscription Apps 2025 (RevenueCat)",
+          "url": "https://revenuecat.com/state-of-subscription-apps-2025"
+        },
+        {
+          "title": "Biggest App Store release year (Appfigures)",
+          "url": "https://appfigures.com/resources/insights/20251205/2-the-app-store-just-logged-its-biggest-release-year-in-nearly-a-decade"
+        }
+      ],
+      "watch_out": "Flooded by vibe-coded apps; paid acquisition decides the winners.",
+      "first_step": "Pick a utility with search demand and test a paywall in week one.",
+      "exit": "Sellable if profitable."
+    },
+    {
+      "selection_order": 12,
+      "id": 3,
+      "name": "Multi-language faceless video network",
+      "category": "Content & media",
+      "description": "One script, published in 3–5 languages through dubbed audio tracks on the same videos.",
+      "verdict": "Viable",
+      "fit_score": 52,
+      "typical_monthly_revenue_usd": {
+        "low": 400,
+        "high": 3000
+      },
+      "realistic_year_cap_usd": 400000,
+      "start_cost": "$500–3k",
+      "start_cost_estimate_usd": 1500,
+      "months_to_first_revenue": 9,
+      "hours_per_week": 15,
+      "scores": {
+        "automation": 4,
+        "scale": 5,
+        "faceless": 5,
+        "competition": 3,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Video & audio",
+        "Writing"
+      ],
+      "evidence_quality": "Platform data",
+      "evidence": "YouTube says creators who add multi-language audio tracks get over 25% of their watch time from viewers outside the video’s main language; auto-dubbing rolled out widely in 2025.",
+      "sources": [
+        {
+          "title": "Multi-language audio (YouTube blog)",
+          "url": "https://blog.youtube/news-and-events/multi-language-audio/"
+        }
+      ],
+      "watch_out": "RPM in most dubbed markets is a fraction of US rates, so more views don’t mean proportionally more money.",
+      "first_step": "Add Spanish, Portuguese and German tracks to your 10 best videos and compare after 60 days.",
+      "exit": "Raises the sale value of a channel."
+    },
+    {
+      "selection_order": 13,
+      "id": 1,
+      "name": "Faceless long-form YouTube",
+      "category": "Content & media",
+      "description": "Explainers in a high-RPM niche (finance, software, business) with your script, an AI or own voice, and stock plus motion graphics.",
+      "verdict": "Viable",
+      "fit_score": 48,
+      "typical_monthly_revenue_usd": {
+        "low": 300,
+        "high": 2500
+      },
+      "realistic_year_cap_usd": 300000,
+      "start_cost": "$200–2k",
+      "start_cost_estimate_usd": 1000,
+      "months_to_first_revenue": 8,
+      "hours_per_week": 15,
+      "scores": {
+        "automation": 3,
+        "scale": 4,
+        "faceless": 5,
+        "competition": 4,
+        "platform_ai_risk": 3
+      },
+      "skills_needed": [
+        "Video & audio",
+        "Writing"
+      ],
+      "evidence_quality": "Vendor/self-reported",
+      "evidence": "Creator-reported long-form RPMs run about $10–25 per 1,000 views in finance and software and $2–5 in gaming (vendor-compiled, not official). YouTube’s 15 July 2025 update demonetizes mass-produced, repetitive uploads; faceless channels with original work stay eligible.",
+      "sources": [
+        {
+          "title": "YouTube RPM by niche (Fluxnote)",
+          "url": "https://fluxnote.io/blog/youtube-rpm-by-niche-the-definitive-2026-data"
+        },
+        {
+          "title": "YouTube inauthentic-content update (Plagiarism Today)",
+          "url": "https://www.plagiarismtoday.com/2025/07/08/youtube-targets-inauthentic-content/"
+        },
+        {
+          "title": "Flippa 2025 M&A insights",
+          "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/"
+        }
+      ],
+      "watch_out": "Template-plus-AI-voice channels are exactly what the policy targets. Monetization needs 1,000 subscribers and 4,000 watch hours first.",
+      "first_step": "Pick a niche with $10+ RPM, script 10 videos before launch, publish 2 a week for 6 months.",
+      "exit": "Sellable: Flippa says YouTube deal volume rose 155% in 2025."
+    },
+    {
+      "selection_order": 14,
+      "id": 4,
+      "name": "Faceless social theme pages",
+      "category": "Content & media",
+      "description": "Instagram, TikTok or Pinterest pages in one niche, earning from sponsored posts and affiliate links.",
+      "verdict": "Tough",
+      "fit_score": 44,
+      "typical_monthly_revenue_usd": {
+        "low": 200,
+        "high": 2000
+      },
+      "realistic_year_cap_usd": 150000,
+      "start_cost": "$0–500",
+      "start_cost_estimate_usd": 200,
+      "months_to_first_revenue": 6,
+      "hours_per_week": 10,
+      "scores": {
+        "automation": 3,
+        "scale": 3,
+        "faceless": 5,
+        "competition": 5,
+        "platform_ai_risk": 4
+      },
+      "skills_needed": [
+        "Design",
+        "Marketing & SEO"
+      ],
+      "evidence_quality": "Estimate",
+      "evidence": "No reliable dataset found. Platform payouts are small (TikTok about $0.40–1.00 per 1,000 qualified views), so revenue depends on selling sponsor slots and affiliate clicks.",
+      "sources": [
+        {
+          "title": "TikTok Creator Rewards RPM (Influencer Marketing Hub)",
+          "url": "https://influencermarketinghub.com/tiktok-creator-rewards/"
+        }
+      ],
+      "watch_out": "One ban or algorithm change can zero the income overnight.",
+      "first_step": "Choose a niche with products people buy, reach 10k followers, then sell one sponsor post a week.",
+      "exit": "Pages sell, at low multiples."
+    },
+    {
+      "selection_order": 15,
+      "id": 2,
+      "name": "Faceless Shorts and TikTok ad-share",
+      "category": "Content & media",
+      "description": "Short vertical videos paid from YouTube’s Shorts pool or TikTok’s Creator Rewards.",
+      "verdict": "Tough",
+      "fit_score": 39,
+      "typical_monthly_revenue_usd": {
+        "low": 50,
+        "high": 600
+      },
+      "realistic_year_cap_usd": 60000,
+      "start_cost": "$0–300",
+      "start_cost_estimate_usd": 100,
+      "months_to_first_revenue": 4,
+      "hours_per_week": 10,
+      "scores": {
+        "automation": 4,
+        "scale": 3,
+        "faceless": 5,
+        "competition": 5,
+        "platform_ai_risk": 4
+      },
+      "skills_needed": [
+        "Video & audio"
+      ],
+      "evidence_quality": "Survey/press",
+      "evidence": "Long-form creators told Digiday their Shorts RPM stays under $0.20 per 1,000 views. TikTok Creator Rewards pays roughly $0.40–1.00 per 1,000 qualified views and needs 10k followers and videos over a minute.",
+      "sources": [
+        {
+          "title": "Shorts vs long-form revenue (Digiday)",
+          "url": "https://digiday.com/media/how-youtube-shorts-revenue-compares-to-long-form-video-revenue-for-creators"
+        },
+        {
+          "title": "TikTok Creator Rewards RPM (Influencer Marketing Hub)",
+          "url": "https://influencermarketinghub.com/tiktok-creator-rewards/"
+        }
+      ],
+      "watch_out": "A million Shorts views is about $30–200. Treat it as a funnel, not the business.",
+      "first_step": "Only run it to feed a product, newsletter or long-form channel you own.",
+      "exit": "Weak: accounts sell for little and transfer badly."
+    },
+    {
+      "selection_order": 16,
+      "id": 20,
+      "name": "Stock music and sound effects",
+      "category": "Digital products",
+      "description": "Library music, loops and sound effects for video creators and games.",
+      "verdict": "Tough",
+      "fit_score": 39,
+      "typical_monthly_revenue_usd": {
+        "low": 50,
+        "high": 800
+      },
+      "realistic_year_cap_usd": 80000,
+      "start_cost": "$200–2k",
+      "start_cost_estimate_usd": 800,
+      "months_to_first_revenue": 3,
+      "hours_per_week": 8,
+      "scores": {
+        "automation": 4,
+        "scale": 3,
+        "faceless": 5,
+        "competition": 4,
+        "platform_ai_risk": 4
+      },
+      "skills_needed": [
+        "Video & audio"
+      ],
+      "evidence_quality": "Estimate",
+      "evidence": "No dataset found; estimated from Envato’s usage-share model. AI music generators pressure generic library tracks.",
+      "sources": [
+        {
+          "title": "Envato Elements subscriber share",
+          "url": "https://help.elements.envato.com/hc/en-us/articles/360000629446-Subscriber-Share"
+        },
+        {
+          "title": "Music spam (Spotify newsroom)",
+          "url": "https://newsroom.spotify.com/tag/music-spam/"
+        }
+      ],
+      "watch_out": "Anti-spam rules and AI tools squeeze generic music.",
+      "first_step": "Specialize in usable beds for corporate video, podcasts or games, with stems.",
+      "exit": null
+    }
+  ]
+}
